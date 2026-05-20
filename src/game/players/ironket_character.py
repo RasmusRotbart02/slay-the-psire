@@ -1,0 +1,48 @@
+"""This module implements the 'Ironket' character."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, override
+
+from src.game.cards.deck import Deck
+from src.game.cards.specific_cards.bloch import BlochCard
+from src.game.cards.specific_cards.cx_gate import CXGateCard
+from src.game.cards.specific_cards.measure import MeasureCard
+from src.game.cards.specific_cards.sx_gate import SXGateCard
+from src.game.players.player_character import PlayerCharacter
+
+if TYPE_CHECKING:
+    from src.rendering import Renderer
+
+IRONKET_STRING = """
+╲│φ❭╱
+ ╲│╱
+  ╳
+ ╱ ╲
+╱   ╲
+""".strip("\n")
+
+
+class IronketCharacter(PlayerCharacter):
+    """Represents 'The Ironket', a playable character."""
+
+    def __init__(self) -> None:
+        """Initialize the `IronketCharacter`."""
+        super().__init__(0, "The Ironket", 60)
+
+    @override
+    def render(self, x: int, y: int, renderer: Renderer) -> None:
+        renderer.draw_figure(x, y, IRONKET_STRING)
+
+    @override
+    def get_rendered_size(self) -> tuple[int, int]:
+        return 5, 5
+
+    @override
+    def get_starting_deck(self) -> Deck:
+        return Deck(
+            [BlochCard() for _ in range(5)]
+            + [MeasureCard() for _ in range(2)]
+            + [SXGateCard() for _ in range(3)]
+            + [CXGateCard() for _ in range(1)]
+        )

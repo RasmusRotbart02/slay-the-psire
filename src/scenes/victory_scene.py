@@ -1,0 +1,37 @@
+"""This module specializes the "game_over" scene."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, override
+
+import src.scenes.scene as scenes
+from src.rendering import BoxStyle, TextAlign
+
+if TYPE_CHECKING:
+    import src.game_manager as manager
+    from src.rendering import Renderer
+
+# Student-TODO Add interesting statistics etc. to the victory scene.
+
+
+class VictoryScene(scenes.Scene):
+    """Specializes the "victory" scene."""
+
+    @override
+    def activate(self, game_manager: manager.GameManager) -> None:
+        pass
+
+    @override
+    def reset(self) -> None:
+        pass
+
+    @override
+    def draw(self, renderer: Renderer) -> None:
+        renderer.draw_box(0, 0, renderer.width - 1, renderer.height - 1, BoxStyle.full)
+        renderer.draw_text(renderer.width // 2, 12, "You Win!", text_align=TextAlign.center)
+        renderer.set_prompt("Press [Enter] to return to the start menu ")
+
+    @override
+    def update(self, game_manager: manager.GameManager) -> None:
+        input()
+        game_manager.change_scene("start")

@@ -1,0 +1,108 @@
+"""This module contains different functions to access registered game data such as rooms and bosses.
+
+New rooms and bosses can be added to the game by modifying the lists below.
+"""
+
+from __future__ import annotations
+
+import random
+from typing import TYPE_CHECKING
+
+from src.game.cards.specific_cards.bloch import BlochCard
+from src.game.cards.specific_cards.cx_gate import CXGateCard
+from src.game.cards.specific_cards.measure import MeasureCard
+from src.game.cards.specific_cards.sx_gate import SXGateCard
+from src.game.enemies.bosses.boss import Boss
+from src.game.enemies.bosses.superconductor_boss import SuperconductorBoss
+from src.game.enemies.normal_enemies.x_spider import XSpiderEnemy
+from src.game.enemies.normal_enemies.z_spider import ZSpiderEnemy
+from src.game.events.heal_event import HealEvent
+from src.game.rooms.battle_room import BattleRoom
+from src.game.rooms.event_room import EventRoom
+
+if TYPE_CHECKING:
+    from src.game.cards.card import Card
+    from src.game.rooms.room import Room
+
+ALL_CARDS = [
+    BlochCard(),
+    CXGateCard(),
+    MeasureCard(),
+    SXGateCard(),
+    # Student-TODO add all added cards here.
+]
+
+CARDS_BY_NAME = {card.name: card for card in ALL_CARDS}
+
+
+POSSIBLE_CARD_REWARDS = [
+    BlochCard(),
+    CXGateCard(),
+    MeasureCard(),
+    SXGateCard(),
+    # Student-TODO add further card rewards here.
+]
+
+BATTLE_ROOMS = [
+    BattleRoom("ZX Lair", [XSpiderEnemy(), ZSpiderEnemy()]),
+    # Student-TODO add further battle rooms here.
+]
+
+EVENT_ROOMS = [
+    EventRoom(HealEvent()),
+    # Student-TODO add further event rooms here.
+]
+
+BOSSES = [
+    SuperconductorBoss(),
+    # Student-TODO add your bosses here.
+]
+
+
+def get_random_battle_room() -> BattleRoom:
+    """Return a random registered battle room.
+
+    Returns:
+        BattleRoom: A random battle room.
+    """
+    return random.choice(BATTLE_ROOMS).copy()
+
+
+def get_random_event_room() -> EventRoom:
+    """Return a random registered event room.
+
+    Returns:
+        EventRoom: A random event room.
+    """
+    return random.choice(EVENT_ROOMS).copy()
+
+
+def get_random_boss() -> Boss:
+    """Return a random registered boss.
+
+    Returns:
+        Boss: A random boss.
+    """
+    copied_boss = random.choice(BOSSES).copy()
+    assert isinstance(copied_boss, Boss)
+    return copied_boss
+
+
+def get_random_room() -> Room:
+    """Return a random registered room.
+
+    Returns:
+        Room: A random room.
+    """
+    if random.random() < 0.7:
+        return get_random_battle_room()
+    return get_random_event_room()
+
+
+def get_random_card_rewards() -> list[Card]:
+    """Return a random list of 3 card rewards.
+
+    Returns:
+        List[Card]: A random list of 3 card rewards.
+    """
+    return [card.copy() for card in random.sample(POSSIBLE_CARD_REWARDS, k=3)]
