@@ -1,0 +1,43 @@
+Project Name: Slay the Ψre - A Quantum Video Game
+
+Responsible PhD student: Damian Rovara (damian.rovara@tum.de)
+
+Description:
+
+In this project, you are tasked with developing a CLI-based video game based on quantum computing
+principles. “Slay the Ψre” is a Rogue-Like Deckbuilder (look up the terms if you have not heard them before)
+based on a popular video game with a similar name.
+During the player’s turn, they can spend energy to use cards from their hand to battle enemy monsters. Each
+enemy is represented by a quantum state, and each of the player’s cards can be used to affect that state. To
+defeat an enemy, the player has to measure the enemy’s state in the $|1\rangle$ computational basis. If a
+player cannot defeat the enemy within a turn, the enemy attacks (or scrambles its own state). The player has
+to survive several battles and defeat a boss, so they should try to save their health points as much as
+possible.
+For this project, you will be provided with a skeleton implementation of the game. This implementation
+contains a rendering engine for the CLI, the basic components of the game mechanics, and an instruction
+page that explains how to play the game. While working on this project, you will complete the skeleton by:
+– Implementing a quantum state simulator to represent the enemies’ states.
+– Adding further, more creative cards to the game (so it isn’t just a boring collection of 3 different
+cards)
+– Adding further enemies and at least 3 “Boss Enemies” that introduce additional challenges by
+interacting with the underlying quantum state in interesting ways.
+Read through the instruction manual in the game in detail to make sure you understand all the rules so that
+you can implement them correctly. Find “STUDENT-TODO” comments in the codebase to find the locations
+where you should start with your implementation. Follow the README file in the project to learn how to run
+the game.
+Completion Criteria:
+1) Implement at least the following cards, as well as some additional creative cards (you may change exact
+details if necessary):
+- Bloch: Gives some fixed amount of block (1 energy)
+- sx: Apply SX Gate to target enemy (1 energy) - measure: if outcome is |1>, enemy dies (1 or 2 energy) - h: H gate, helps with other types of gates (1 energy) - cx: apply CX to 2 enemies (1 energy)
+- reset: reset opponent to 0, (0 energy)
+- z: Z gate, usefule when in |+> state (0 energy)
+2) Implement at least 4 new normal enemies and 3 boss enemies with their own sets of attacks and
+gimmicks.
+3) Implement a statevector simulator to run all the operations required above.
+4) Implement at least one creative “Event Room” where players can make choices that affect their current
+playthrough.
+5) Don’t make the game too easy! Play-test it thoroughly to make sure there are no bugs and that the
+difficulty is adequate.
+Programming Language(s): Python
+Papers to read: None?
