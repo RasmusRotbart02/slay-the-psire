@@ -34,7 +34,9 @@ class CreditsScene(scenes.Scene):
         renderer.draw_text(2, 8, "Development:")
         developers = [
             # Student-TODO (optional): Add your names here
-            "Damian Rovara - Technical University of Munich"
+            "Damian Rovara - Technical University of Munich",
+            "Leo Richter - Technical University of Munich",
+            "Erasmus Peltri - Technical University of Munich"
         ]
         for i, developer in enumerate(developers):
             renderer.draw_text(2, 9 + i + 1, f"    {developer}")
