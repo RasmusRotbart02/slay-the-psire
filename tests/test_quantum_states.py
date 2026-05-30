@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from src.quantum.quantum_state import QuantumState
+from src.quantum.quantum_state import QuantumState, SingleQubitGate
 
 
 def test_initialization_single_qubit():
@@ -19,4 +19,18 @@ def test_initialization_multiple_qubits():
     assert qs.state[0] == 1.0  # |000>
     
 
+def test_X_single_qubit():
+    qs = QuantumState(1)
+    qs.apply_single_qubit_gate(SingleQubitGate.X, 0)
+    expected = np.array([0 + 0j, 1 + 0j]) # Expect |0> -> |1>
+    assert np.allclose(qs.state, expected)
 
+
+def test_X_multi_qubit():
+    qs = QuantumState(3)
+    qs.apply_single_qubit_gate(SingleQubitGate.X, 1)
+    print(qs.state)
+    expected = np.array([0 + 0j, 0 + 0j, 1 + 0j, 0 + 0j,
+                         0 + 0j, 0 + 0j, 0 + 0j, 0 + 0j]) # |000> -> |010>
+    print(qs.state)
+    assert np.allclose(qs.state, expected)

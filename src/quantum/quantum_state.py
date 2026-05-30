@@ -15,10 +15,7 @@ import numpy as np
 from enum import Enum, auto
 
 # Helper
-I = np.array([
-    [1,0],
-    [0,1]
-], dtype=complex)
+I = np.eye(2, dtype=complex)
 
 
 
@@ -50,6 +47,8 @@ SX = 0.5 * np.array([
 ], dtype=complex)
 
 
+
+
 class SingleQubitGate(Enum):
     X = auto()
     Y = auto()
@@ -59,6 +58,13 @@ class SingleQubitGate(Enum):
 
 class MultiQubitGate(Enum):
     CX = auto()
+
+SINGLE_QUBIT_MATRIX = {
+    SingleQubitGate.X: X,
+    SingleQubitGate.H: H,
+    SingleQubitGate.Z: Z,
+    SingleQubitGate.SX: SX,
+}
 
 class QuantumState:
     """Represents a simulated quantum state."""
@@ -74,7 +80,22 @@ class QuantumState:
         self.size = size
         self.state = np.zeros(2**size, dtype=complex)
         # Start in state |00...0>
-        self.state[0] = 1                               
+        self.state[0] = 1     
+
+    def apply_single_qubit_gate(self, gate: SingleQubitGate, target: int) -> None:
+        if not isinstance(gate, SingleQubitGate):
+            raise ValueError(gate)
+
+        # If gate applied to k-th qubit, apply gate matrix at k-th position, else identity matrix
+        matrices = [SINGLE_QUBIT_MATRIX[gate] if j == target else I for j in range(self.size)]
+        
+        # Build the kronecker product to get the operator matrix
+        operator = matrices[0]
+        for mat in matrices[1:]:
+            operator = np.kron(operator, mat)
+        
+        # Update state with operator matrix
+        self.state = operator @ self.state
 
 
     def render(self, x: int, y: int, renderer: Renderer) -> None:
