@@ -11,6 +11,54 @@ from src.rendering import TextAlign
 if TYPE_CHECKING:
     from src.rendering import Renderer
 
+import numpy as np
+from enum import Enum, auto
+
+# Helper
+I = np.array([
+    [1,0],
+    [0,1]
+], dtype=complex)
+
+
+
+# Single Qubit Gates
+X = np.array([
+    [0,1],
+    [1,0]
+], dtype=complex)
+
+Y = np.array([
+    [0, -1j],
+    [1j, 0]
+], dtype=complex)
+
+Z = np.array([
+    [1,0],
+    [0,-1]
+], dtype=complex)
+
+H = (1 / np.sqrt(2)) * np.array([
+    [1,1],
+    [1,-1]
+], dtype=complex)
+
+# Multi-Qubit Gates
+SX = 0.5 * np.array([
+    [1 + 1j, 1 - 1j],
+    [1 - 1j, 1 + 1j]
+], dtype=complex)
+
+
+class SingleQubitGate(Enum):
+    X = auto()
+    Y = auto()
+    Z = auto()
+    H = auto()
+    SX = auto()
+
+class MultiQubitGate(Enum):
+    CX = auto()
 
 class QuantumState:
     """Represents a simulated quantum state."""
@@ -24,6 +72,10 @@ class QuantumState:
             size (int): The number of qubits in the state.
         """
         self.size = size
+        self.state = np.zeros(2**size, dtype=complex)
+        # Start in state |00...0>
+        self.state[0] = 1                               
+
 
     def render(self, x: int, y: int, renderer: Renderer) -> None:
         """Render the quantum state in the game.
