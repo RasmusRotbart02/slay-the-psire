@@ -11,7 +11,6 @@ def test_initialization_single_qubit():
     assert qs.state[0] == 1.0 + 0j  # |0> state
     assert qs.state[1] == 0.0
 
-
 def test_initialization_multiple_qubits():
     """Test multiple qubits initialize correctly."""
     qs = QuantumState(3)
@@ -19,13 +18,11 @@ def test_initialization_multiple_qubits():
     assert len(qs.state) == 8  # 2^3
     assert qs.state[0] == 1.0  # |000>
    
-   
 def test_X_single_qubit():
     qs = QuantumState(1)
     qs.apply_single_qubit_gate(SingleQubitGate.X, 0)
     expected = np.array([0 + 0j, 1 + 0j]) # Expect |0> -> |1>
     assert np.allclose(qs.state, expected)
-
 
 def test_X_multi_qubit():
     qs = QuantumState(3)
@@ -35,13 +32,23 @@ def test_X_multi_qubit():
     assert np.allclose(qs.state, expected)
     assert qs._is_normalized() == True
 
+def test_H_multi_qubit():
+    """H on q0 of |00> gives 1/√2 (|00> + |10>), q1 unchanged"""
+    qs = QuantumState(2)
+    qs.apply_single_qubit_gate(SingleQubitGate.H, 0)
+    expected = np.array([1/np.sqrt(2), 0, 1/np.sqrt(2), 0])
+    assert np.allclose(qs.state, expected)
+
+def test_H_normalized():
+    qs = QuantumState(1)
+    qs.apply_single_qubit_gate(SingleQubitGate.H, 0)
+    assert qs._is_normalized()
 
 def test_cx_00_unchanged():
     qs = QuantumState(2)
     qs.apply_cx_gate(control=0, target=1)
     expected = np.array([1 + 0j, 0 + 0j, 0 + 0j, 0 + 0j]) # state |00>
     assert np.allclose(qs.state, expected)
-
 
 def test_cx_10_flips_to_11():
     qs = QuantumState(2)
@@ -50,7 +57,6 @@ def test_cx_10_flips_to_11():
     expected = np.array([0 + 0j, 0 + 0j, 0 + 0j, 1 + 0j]) # state |11>
     assert np.allclose(qs.state, expected)
 
-
 def test_cx_010_flips_to_110():
     qs = QuantumState(3)
     qs.apply_single_qubit_gate(SingleQubitGate.X, 1) # new state: |010>
@@ -58,3 +64,12 @@ def test_cx_010_flips_to_110():
     expected = np.array([0 + 0j, 0 + 0j, 0 + 0j, 0 + 0j,
                          0 + 0j, 0 + 0j, 1 + 0j, 0 + 0j]) # state |110> 
     assert np.allclose(qs.state, expected)
+
+def test_H_CX_creates_bell_state():
+    """H on q0 then CX creates the Bell state 1/√2 (|00> + |11>)"""
+    qs = QuantumState(2)
+    qs.apply_single_qubit_gate(SingleQubitGate.H, 0)
+    qs.apply_cx_gate(control=0, target=1)
+    expected = np.array([1/np.sqrt(2), 0, 0, 1/np.sqrt(2)])
+    assert np.allclose(qs.state, expected)
+    assert qs._is_normalized()
