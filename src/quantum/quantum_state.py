@@ -89,7 +89,7 @@ class QuantumState:
         self.state = np.zeros(2**size, dtype=complex)
         self.is_entangled = False
         # Start in state |00...0>
-        self.state[0] = 1     
+        self.state[0] = 1.0 
 
     def apply_single_qubit_gate(self, gate: SingleQubitGate, target: int) -> None:
         """ Applies single qubit gate to state vector
@@ -115,7 +115,7 @@ class QuantumState:
 
 
     def apply_cx_gate(self, control: int, target: int) -> None:
-        """ Applies CX (CNOT) gate to the state vector.
+        """Applies CX (CNOT) gate to the state vector.
 
         Args:
             control (int): control qubit
@@ -139,6 +139,12 @@ class QuantumState:
             t_operator = np.kron(t_operator, t_matrices[i])
         self.state = (c_operator + t_operator) @ self.state 
 
+
+    def reset_state(self) -> None:
+        """Resets the state vector to 0 state.
+        """
+        self.state = np.zeros(2**self.size, dtype=complex)
+        self.state[0] = 1.0
 
     def _is_normalized(self) -> bool:
         """Check if state vector is normalized.

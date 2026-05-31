@@ -20,7 +20,7 @@ class ResetCard(Card):
 
     @override
     def use(self, targets: list[Enemy], game_data: GameData) -> None:
-        pass
+        game_data.battle_manager.quantum_state.reset_state()
 
     @override
     def get_num_targets(self) -> int:
