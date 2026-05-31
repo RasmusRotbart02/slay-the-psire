@@ -73,3 +73,18 @@ def test_H_CX_creates_bell_state():
     expected = np.array([1/np.sqrt(2), 0, 0, 1/np.sqrt(2)])
     assert np.allclose(qs.state, expected)
     assert qs._is_normalized()
+
+
+# ----------------------  Measurement Tests ----------------------  
+def test_H_measurement():
+    """Measurement after H gate collapses qubit to 0 or 1 with approx. equal probability."""
+    trials = 1000
+    ones = 0
+    for _ in range(trials):
+        qs = QuantumState(1)
+        qs.apply_single_qubit_gate(SingleQubitGate.H, 0)
+        if qs.measure(0):
+            ones += 1
+    ratio = ones / trials
+    assert abs(ratio - 0.5) < 0.1
+

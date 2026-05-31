@@ -164,7 +164,7 @@ class QuantumState:
         val = np.random.choice(np.arange(0, 2), p=probabilites)
         
         # TODO Update state vector accordingly
-        return True
+        return val == 1
 
 
     def _is_normalized(self) -> bool:
