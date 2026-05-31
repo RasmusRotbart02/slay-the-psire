@@ -12,6 +12,8 @@ from src.game.cards.specific_cards.bloch import BlochCard
 from src.game.cards.specific_cards.cx_gate import CXGateCard
 from src.game.cards.specific_cards.measure import MeasureCard
 from src.game.cards.specific_cards.sx_gate import SXGateCard
+from src.game.cards.specific_cards.h_gate import HGateCard
+
 from src.game.enemies.bosses.boss import Boss
 from src.game.enemies.bosses.superconductor_boss import SuperconductorBoss
 from src.game.enemies.normal_enemies.x_spider import XSpiderEnemy
@@ -29,6 +31,7 @@ ALL_CARDS = [
     CXGateCard(),
     MeasureCard(),
     SXGateCard(),
+    HGateCard()
     # Student-TODO add all added cards here.
 ]
 
@@ -40,6 +43,7 @@ POSSIBLE_CARD_REWARDS = [
     CXGateCard(),
     MeasureCard(),
     SXGateCard(),
+    HGateCard()
     # Student-TODO add further card rewards here.
 ]
 
