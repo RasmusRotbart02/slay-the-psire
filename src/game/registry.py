@@ -14,6 +14,7 @@ from src.game.cards.specific_cards.measure import MeasureCard
 from src.game.cards.specific_cards.sx_gate import SXGateCard
 from src.game.cards.specific_cards.h_gate import HGateCard
 from src.game.cards.specific_cards.z_gate import ZGateCard
+from src.game.cards.specific_cards.reset import ResetCard
 
 from src.game.enemies.bosses.boss import Boss
 from src.game.enemies.bosses.superconductor_boss import SuperconductorBoss
@@ -33,7 +34,8 @@ ALL_CARDS = [
     MeasureCard(),
     SXGateCard(),
     HGateCard(),
-    ZGateCard()
+    ZGateCard(),
+    ResetCard()
     # Student-TODO add all added cards here.
 ]
 
@@ -46,7 +48,8 @@ POSSIBLE_CARD_REWARDS = [
     MeasureCard(),
     SXGateCard(),
     HGateCard(),
-    ZGateCard()
+    ZGateCard(),
+    ResetCard()
     # Student-TODO add further card rewards here.
 ]
 

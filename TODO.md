@@ -41,3 +41,13 @@ playthrough.
 difficulty is adequate.
 Programming Language(s): Python
 Papers to read: None?
+
+
+Issues / To Discuss:
+- Game in deadend when CX card is used but only 1 enemy is remaining
+- How to interpret reset card? 
+    - currently entire room reset to 0 state (all enemies)
+    - optionally apply only to one 1 enemy / qubit and 
+        A: break entanglement or B: only allow if qubit not entanglet
+
+
