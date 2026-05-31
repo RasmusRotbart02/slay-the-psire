@@ -14,15 +14,23 @@ if TYPE_CHECKING:
 import numpy as np
 from enum import Enum, auto
 
-# Helper
+# Helper Matrices
 I = np.eye(2, dtype=complex)
 
+PROJECTOR_0 = np.array([
+    [1, 0],
+    [0, 0]
+], dtype=complex) # |0><0| for CX gate
 
+PROJECTOR_1 = np.array([
+    [0, 0],
+    [0, 1]
+], dtype=complex) # |1><1| for CX gate
 
 # Single Qubit Gates
 X = np.array([
-    [0,1],
-    [1,0]
+    [0, 1],
+    [1, 0]
 ], dtype=complex)
 
 Y = np.array([
@@ -31,13 +39,13 @@ Y = np.array([
 ], dtype=complex)
 
 Z = np.array([
-    [1,0],
-    [0,-1]
+    [1, 0],
+    [0, -1]
 ], dtype=complex)
 
 H = (1 / np.sqrt(2)) * np.array([
-    [1,1],
-    [1,-1]
+    [1, 1],
+    [1, -1]
 ], dtype=complex)
 
 # Multi-Qubit Gates
@@ -79,10 +87,18 @@ class QuantumState:
         """
         self.size = size
         self.state = np.zeros(2**size, dtype=complex)
+        self.is_entangled = False
         # Start in state |00...0>
         self.state[0] = 1     
 
     def apply_single_qubit_gate(self, gate: SingleQubitGate, target: int) -> None:
+        """ Applies single qubit gate to state vector
+
+        Args:
+            gate (SingleQubitGate): Gate to be applied (e.g. H,X,...)
+            target (int): targeted qubit
+        """
+        
         if not isinstance(gate, SingleQubitGate):
             raise ValueError(gate)
 
@@ -96,6 +112,42 @@ class QuantumState:
         
         # Update state with operator matrix
         self.state = operator @ self.state
+
+
+    def apply_cx_gate(self, control: int, target: int) -> None:
+        """ Applies CX (CNOT) gate to the state vector.
+
+        Args:
+            control (int): control qubit
+            target (int): targeted qubit
+        """
+        
+        # Build operator for CNOT with decomposition
+        # CX = c + t
+        # c = (P0 [at control idc] ⊗ I ⊗ ... ⊗ I)
+        # t = (P1 [at control idc] ⊗ ... ⊗ X [at target idc] ⊗ ... ⊗ I)
+        
+        c_matrices = [PROJECTOR_0 if j == control else I for j in range(self.size)]
+        t_matrices = [PROJECTOR_1 if j == control 
+                      else X if j == target
+                      else I for j in range(self.size)]
+        c_operator = c_matrices[0]
+        t_operator = t_matrices[0]
+        
+        for i in range(1, self.size):
+            c_operator = np.kron(c_operator, c_matrices[i])
+            t_operator = np.kron(t_operator, t_matrices[i])
+        self.state = (c_operator + t_operator) @ self.state 
+
+
+    def _is_normalized(self) -> bool:
+        """Check if state vector is normalized.
+
+        Returns:
+            bool: True if state vector normalized else False
+        """
+        # Use isclode to avoid rounding errors
+        return np.isclose(np.sum(np.abs(self.state)**2), 1.0)
 
 
     def render(self, x: int, y: int, renderer: Renderer) -> None:
