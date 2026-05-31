@@ -22,7 +22,14 @@ class CXGateCard(Card):
     def use(self, targets: list[Enemy], game_data: GameData) -> None:
         # Student-TODO: Implement the `use` method for the
         # "cx" card to apply a CX gate to the target qubits.
-        pass
+        
+        # Get the idx of the control and target enemy (assuming control has idx 0)
+        control_idx = game_data.battle_manager.enemies.index(targets[0])
+        target_idx = game_data.battle_manager.enemies.index(targets[1])
+        game_data.battle_manager.quantum_state.apply_cx_gate(
+            control_idx,
+            target_idx
+        )
 
     @override
     def get_num_targets(self) -> int:
