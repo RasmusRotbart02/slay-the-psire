@@ -146,6 +146,27 @@ class QuantumState:
         self.state = np.zeros(2**self.size, dtype=complex)
         self.state[0] = 1.0
 
+
+    def measure(self, target: int) -> bool:
+        """Measures one qubit of state vector.
+        https://quantumcomputing.stackexchange.com/questions/1206/how-does-measurement-of-one-qubit-affect-the-others
+        
+        Args:
+            target (int): targeted qubit
+
+        Returns:
+            bool: True if measured in 1 state else False 
+        """
+        # Create mask which filters all indices (containing amplitues) in state vector where target is 1
+        mask = (np.arange(2**self.size) >> (self.size - 1 - target)) & 1
+        prob_one = np.sum(np.abs(self.state[mask == 1])**2) 
+        probabilites = [1 - prob_one, prob_one] # Probs. for [0, 1] measurement
+        val = np.random.choice(np.arange(0, 2), p=probabilites)
+        
+        # TODO Update state vector accordingly
+        return True
+
+
     def _is_normalized(self) -> bool:
         """Check if state vector is normalized.
 
