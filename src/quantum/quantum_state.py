@@ -148,7 +148,10 @@ class QuantumState:
 
 
     def measure(self, target: int) -> bool:
-        """Measures one qubit of state vector.
+        """Measures one qubit.
+        
+        If measured 1, remove qubit and collapse and renormalize state vector,
+        if measured 0, renormalize state vector.
         https://quantumcomputing.stackexchange.com/questions/1206/how-does-measurement-of-one-qubit-affect-the-others
         
         Args:
@@ -157,14 +160,44 @@ class QuantumState:
         Returns:
             bool: True if measured in 1 state else False 
         """
-        # Create mask which filters all indices (containing amplitues) in state vector where target is 1
-        mask = (np.arange(2**self.size) >> (self.size - 1 - target)) & 1
-        prob_one = np.sum(np.abs(self.state[mask == 1])**2) 
-        probabilites = [1 - prob_one, prob_one] # Probs. for [0, 1] measurement
-        val = np.random.choice(np.arange(0, 2), p=probabilites)
+        # Create mask which filters all indices in state vector where state of target is 1
+        mask_1 = (np.arange(2**self.size) >> (self.size - 1 - target)) & 1
+        prob_one = np.sum(np.abs(self.state[mask_1 == 1])**2) 
+        prob_zero = 1.0 - prob_one
+        probabilites = [prob_zero, prob_one] 
+
+        # Measure qubit and return 0 or 1 
+        measured_1 = np.random.choice(np.arange(0, 2), p=probabilites) == 1
+        self._renormalize_state_vector(mask_1, prob_one, measured_1)
+        return measured_1
+
+
+    def _renormalize_state_vector(self, mask_1_idc: np.ndarray , prob_1: float, measured_1: bool) -> None:
+        """Renormalizes the state vector after measurement depending on the measurement outcome. 
+
+        If the measured outcome was 1, the qubit is removed from the statevector.
         
-        # TODO Update state vector accordingly
-        return val == 1
+        Args:
+            mask_1_idc (np.ndarray): Indices of statevector where measured qubit in state 1
+            prob_1 (float): Probablity that qubit is measured in state 1
+            measured_1 (bool): True if qubit was measured in state 1 else False
+        """
+        if not measured_1:
+            if (1 - prob_1) > 0.0: # To catch some floating point errors where we would divide by 0
+                # Renormalize remaining states 
+                self.state[mask_1_idc == 0] /= np.sqrt(1 - prob_1)
+            # If 0 measured set amplitude of all states where qubit is 1 to zero
+            self.state[mask_1_idc == 1] = 0
+        
+        else:
+            if prob_1 > 0:
+                self.state[mask_1_idc == 1] /= np.sqrt(prob_1)
+            self.state[mask_1_idc == 0] = 0
+            
+            # Remove qubit if measured in 1 (= enemy defeated) and reduce statevector
+            self.state = self.state[mask_1_idc == 1]
+            self.size = self.size - 1
+        assert(self._is_normalized() == True)
 
 
     def _is_normalized(self) -> bool:
@@ -173,6 +206,8 @@ class QuantumState:
         Returns:
             bool: True if state vector normalized else False
         """
+        if self.size == 0:
+            return True
         # Use isclode to avoid rounding errors
         return np.isclose(np.sum(np.abs(self.state)**2), 1.0)
 

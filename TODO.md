@@ -45,9 +45,15 @@ Papers to read: None?
 
 Issues / To Discuss:
 - Game in deadend when CX card is used but only 1 enemy is remaining
+
 - How to interpret reset card? 
     - currently entire room reset to 0 state (all enemies)
     - optionally apply only to one 1 enemy / qubit and 
-        A: break entanglement or B: only allow if qubit not entanglet
+        A: break entanglement or B: only allow if qubit not entangled
+
+- How to represent the state of a room?
+    - display all qubits as entangled even if just 2/3 are? -> |010> vs |01> * |0>
+    - just display basic states, e.g. |+>, |0> or display probabilites as well 50% |0> / 50% |1>
+
 
 
