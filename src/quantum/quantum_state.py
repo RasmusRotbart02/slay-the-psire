@@ -218,9 +218,10 @@ class QuantumState:
         """
         # Create mask which filters all indices in state vector where state of target is 1
         mask_1 = (np.arange(2**self.size) >> (self.size - 1 - target)) & 1
-        prob_one = np.sum(np.abs(self.state[mask_1 == 1])**2) 
+        prob_one = np.sum(np.abs(self.state[mask_1 == 1])**2)
+        prob_one = np.clip(prob_one, 0.0, 1.0) # prevent float precision shift that causes crash
         prob_zero = 1.0 - prob_one
-        probabilites = [prob_zero, prob_one] 
+        probabilites = [prob_zero, prob_one]
 
         # Measure qubit and return 0 or 1 
         measured_1 = np.random.choice(np.arange(0, 2), p=probabilites) == 1

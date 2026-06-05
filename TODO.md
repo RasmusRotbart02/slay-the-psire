@@ -44,16 +44,48 @@ Papers to read: None?
 
 
 ### Issues / To Discuss:
-- Game in deadend when CX card is used but only 1 enemy is remaining -> if enemycount < 2: lock cx card
+- [X] Game in deadend when CX card is used but only 1 enemy is remaining -> if enemycount < 2: lock cx card
 
-- How to interpret reset card? 
+- [ ] How to interpret reset card? 
     - currently entire room reset to 0 state (all enemies) -> this makes more sense to me ???
     - optionally apply only to one 1 enemy / qubit and 
         A: break entanglement or B: only allow if qubit not entangled
 
-- How to represent the state of a room?
+- [X] How to represent the state of a room?
     - display all qubits as entangled even if just 2/3 are? -> |010> vs |01> * |0> -> maybe add a enum (lose, partial, full)
     - just display basic states, e.g. |+>, |0> or display probabilites as well 50% |0> / 50% |1> -> 2. would be better i think
+- [?] fix CX gate bug should be 1 not 0
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+█                                                                                                       █
+█ ╔═══════════════════════════════════════════════════════════════════════════════════════════════════╗ █
+█ ║ Floor 1: ZX Lair                                                                                  ║ █
+█ ╚═══════════════════════════════════════════════════════════════════════════════════════════════════╝ █
+█                                                                                                       █
+█                                                                                        ┃Battle Log    █
+█                                                                                        ┃- X-Spider was█
+█    [The Ironket]                      [1] - Z-Spider                                   ┃defeated!     █
+█                                                  ⚔ │3❭                                 ┃- The Ironket █
+█        ╲│φ❭╱                               \\\                                         ┃uses Observe  █
+█         ╲│╱                                ///.---.                                    ┃- The Ironket █
+█          ╳                             :()(Z)(:::::)                                   ┃uses SX Gate  █
+█         ╱ ╲                                \\\`---'                                    ┃- The Ironket █
+█        ╱   ╲                               ///                                         ┃uses SX Gate  █
+█                                                                                        ┃- A new turn  █
+█                                             |0⟩                                        ┃has started!  █
+█   HP: │57❭ / │60❭                                                                      ┃- Z-Spider    █
+█  ████████████████ (0)                                                                  ┃attacks for 3 █
+█                                                                                        ┃- X-Spider    █
+█━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┃performs an   █
+█   [CARD 1]      [CARD 2]                                                               ┃X-Flip.       █
+█ ┌──────────┐  ┌──────────┐                                                             ┃- The Ironket █
+█ │  Bloch   │  │  Bloch   │                                                 Energy      ┃uses CX Gate  █
+█ │          │  │          │                                                ╔═════╗      ┃- A new turn  █
+█ │ Cost: 1  │  │ Cost: 1  │                                                ║ 0/3 ║      ┃has started!  █
+█ │          │  │          │                                                ╚═════╝      ┃- Battle      █
+█ │ Gain 5   │  │ Gain 5   │                                            ┌──────────────┐ ┃starts!       █
+█ │ block    │  │ block    │                                            │ X - End Turn │ ┃              █
+█ └──────────┘  └──────────┘                                            └──────────────┘ ┃              █
+█▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄█
 
 
 

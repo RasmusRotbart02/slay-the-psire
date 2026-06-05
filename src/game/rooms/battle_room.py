@@ -66,6 +66,9 @@ class BattleRoom(Room):
         if card_index < 0 or card_index >= len(game_data.player_character.current_hand):
             self.last_error = "Invalid card index - Select a card from your hand"
             return
+        if game_data.player_character.current_hand[card_index].get_num_targets() > len(game_data.battle_manager.enemies):
+            self.last_error = "Can NOT play that card! Too little enemies!"
+            return
         card = game_data.player_character.current_hand[card_index]
         if game_data.player_character.current_energy < card.cost:
             self.last_error = "Not enough energy"

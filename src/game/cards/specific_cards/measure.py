@@ -24,7 +24,10 @@ class MeasureCard(Card):
         # "measure" card to measure th target's qubit and
         # only kill it if the outcome is 1.
         assert len(targets) == 1, "Invalid number of targets"
-        game_data.battle_manager.kill_enemy(targets[0])
+        target_idx = game_data.battle_manager.enemies.index(targets[0])
+        if game_data.battle_manager.quantum_state.measure(target_idx) == 1.0:
+            game_data.battle_manager.kill_enemy(targets[0])
+
 
     @override
     def get_num_targets(self) -> int:
