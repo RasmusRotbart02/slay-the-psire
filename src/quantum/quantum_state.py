@@ -89,7 +89,63 @@ class QuantumState:
         self.state = np.zeros(2**size, dtype=complex)
         self.is_entangled = False
         # Start in state |00...0>
-        self.state[0] = 1.0 
+        self.state[0] = 1.0
+
+    def to_dirac_string(self, precision: int = 4) -> str:
+        """Returns a string representation of the quantum state in Dirac notation.
+
+        Args:
+            precision (int): Number of decimal places for the amplitudes.
+        """
+        if self.size == 0:
+            return "|⟩"
+
+        terms = []
+        for i in range(2 ** self.size):
+            amplitude = self.state[i]
+
+            if np.isclose(np.abs(amplitude), 0.0):
+                continue
+
+            if np.isclose(amplitude.imag, 0.0):
+                real_val = amplitude.real
+                if np.isclose(real_val, 1.0):
+                    amp_str = ""
+                elif np.isclose(real_val, -1.0):
+                    amp_str = "-"
+                else:
+                    amp_str = f"{real_val:.{precision}f}"
+            elif np.isclose(amplitude.real, 0.0):
+                imag_val = amplitude.imag
+                if np.isclose(imag_val, 1.0):
+                    amp_str = "j"
+                elif np.isclose(imag_val, -1.0):
+                    amp_str = "-j"
+                else:
+                    amp_str = f"{imag_val:.{precision}f}j"
+            else:
+                amp_str = f"({amplitude.real:.{precision}f} + {amplitude.imag:.{precision}f}j)"
+
+            basis_str = format(i, f'0{self.size}b')
+            terms.append(f"{amp_str}|{basis_str}⟩")
+
+        if not terms:
+            return "0"
+
+        result = ""
+        for i, term in enumerate(terms):
+            if i == 0:
+                result += term
+            else:
+                if term.startswith("-"):
+                    result += f" - {term[1:]}"
+                else:
+                    result += f" + {term}"
+        return result
+
+    def __str__(self) -> str:
+        """Allows printing the state directly using print(quantum_state)"""
+        return self.to_dirac_string()
 
     def apply_single_qubit_gate(self, gate: SingleQubitGate, target: int) -> None:
         """ Applies single qubit gate to state vector
@@ -226,5 +282,5 @@ class QuantumState:
         # Student-TODO: Implement the rendering of the quantum state.
         # If qubits are separable, render them individually.
         # If necessary, you may change the contract if this function to treat the given
-        #   x-coordinate as the top-left corner of the state.
-        renderer.draw_text(x, y, f"│{'0' * self.size}❭", text_align=TextAlign.center)
+        # x-coordinate as the top-left corner of the state.
+        renderer.draw_text(x, y, self.__str__(), text_align=TextAlign.center)
