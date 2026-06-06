@@ -16,11 +16,15 @@ possible.
 For this project, you will be provided with a skeleton implementation of the game. This implementation
 contains a rendering engine for the CLI, the basic components of the game mechanics, and an instruction
 page that explains how to play the game. While working on this project, you will complete the skeleton by:
+
 – Implementing a quantum state simulator to represent the enemies’ states.
+
 – Adding further, more creative cards to the game (so it isn’t just a boring collection of 3 different
 cards)
+
 – Adding further enemies and at least 3 “Boss Enemies” that introduce additional challenges by
 interacting with the underlying quantum state in interesting ways.
+
 Read through the instruction manual in the game in detail to make sure you understand all the rules so that
 you can implement them correctly. Find “STUDENT-TODO” comments in the codebase to find the locations
 where you should start with your implementation. Follow the README file in the project to learn how to run
@@ -28,12 +32,17 @@ the game.
 Completion Criteria:
 1) Implement at least the following cards, as well as some additional creative cards (you may change exact
 details if necessary):
-- Bloch: Gives some fixed amount of block (1 energy)
-- sx: Apply SX Gate to target enemy (1 energy) - measure: if outcome is |1>, enemy dies (1 or 2 energy) - h: H gate, helps with other types of gates (1 energy) - cx: apply CX to 2 enemies (1 energy)
-- reset: reset opponent to 0, (0 energy)
-- z: Z gate, usefule when in |+> state (0 energy)
+- [X] Bloch: Gives some fixed amount of block (1 energy)
+- [X] sx: Apply SX Gate to target enemy (1 energy)
+- [X] measure: if outcome is |1>, enemy dies (1 or 2 energy)
+- [X] h: H gate, helps with other types of gates (1 energy)
+- [X] cx: apply CX to 2 enemies (1 energy)
+- [X] reset: reset opponent to 0, (0 energy)
+- [X] z: Z gate, usefule when in |+> state (0 energy)
 2) Implement at least 4 new normal enemies and 3 boss enemies with their own sets of attacks and
 gimmicks.
+- [0/4] enemies
+- [0/3] bosses
 3) Implement a statevector simulator to run all the operations required above.
 4) Implement at least one creative “Event Room” where players can make choices that affect their current
 playthrough.
