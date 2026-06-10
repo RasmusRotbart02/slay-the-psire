@@ -136,58 +136,125 @@ class QuantumState:
     def to_dirac_string(self, precision: int = 4) -> str:
         """Returns a string representation of the quantum state in Dirac notation.
 
-        Args:
-            precision (int): Number of decimal places for the amplitudes.
+        Separable qubits are rendered individually (e.g. "│0❭ ⊗ │0❭").
+        Non-separable qubits are rendered together (e.g. "│00❭").
         """
         if self.size == 0:
-            return "|⟩"
+            return "│⟩"
 
-        terms = []
-        for i in range(2 ** self.size):
-            amplitude = self.state[i]
+        partitions = self._get_separable_partitions()
+        partition_strings = []
 
-            if np.isclose(np.abs(amplitude), 0.0):
-                continue
+        for part in partitions:
+            if len(part) == 1:
+                target_qubit = part[0]
+                nonzero_idx = np.argmax(np.abs(self.state) > 1e-9)
+                basis_str = format(nonzero_idx, f'0{self.size}b')
+                bit_val = basis_str[target_qubit]
+                mask = 1 << (self.size - 1 - target_qubit)
+                partner_idx = nonzero_idx ^ mask
 
-            if np.isclose(amplitude.imag, 0.0):
-                real_val = amplitude.real
-                if np.isclose(real_val, 1.0):
-                    amp_str = ""
-                elif np.isclose(real_val, -1.0):
-                    amp_str = "-"
+                if np.abs(self.state[partner_idx]) > 1e-9:
+                    amp0 = self.state[nonzero_idx if bit_val == '0' else partner_idx]
+                    amp1 = self.state[partner_idx if bit_val == '0' else nonzero_idx]
+
+                    norm = np.sqrt(np.abs(amp0) ** 2 + np.abs(amp1) ** 2)
+                    amp0, amp1 = amp0 / norm, amp1 / norm
+
+                    def format_amp(c):
+                        if np.isclose(c.imag, 0.0):
+                            return f"{c.real:.{precision}f}" if not np.isclose(np.abs(c.real), 1.0) else (
+                                "" if c.real > 0 else "-")
+                        return f"({c.real:.{precision}f} + {c.imag:.{precision}f}j)"
+
+                    part_str = f"({format_amp(amp0)}│0❭ + {format_amp(amp1)}│1❭)"
                 else:
-                    amp_str = f"{real_val:.{precision}f}"
-            elif np.isclose(amplitude.real, 0.0):
-                imag_val = amplitude.imag
-                if np.isclose(imag_val, 1.0):
-                    amp_str = "j"
-                elif np.isclose(imag_val, -1.0):
-                    amp_str = "-j"
-                else:
-                    amp_str = f"{imag_val:.{precision}f}j"
+                    part_str = f"│{bit_val}❭"
+
+                partition_strings.append(part_str)
             else:
-                amp_str = f"({amplitude.real:.{precision}f} + {amplitude.imag:.{precision}f}j)"
+                terms = []
+                for i in range(2 ** self.size):
+                    amplitude = self.state[i]
+                    if np.isclose(np.abs(amplitude), 0.0):
+                        continue
 
-            basis_str = format(i, f'0{self.size}b')
-            terms.append(f"{amp_str}|{basis_str}⟩")
+                    if np.isclose(amplitude.imag, 0.0):
+                        real_val = amplitude.real
+                        if np.isclose(real_val, 1.0):
+                            amp_str = ""
+                        elif np.isclose(real_val, -1.0):
+                            amp_str = "-"
+                        else:
+                            amp_str = f"{real_val:.{precision}f}"
+                    elif np.isclose(amplitude.real, 0.0):
+                        imag_val = amplitude.imag
+                        if np.isclose(imag_val, 1.0):
+                            amp_str = "j"
+                        elif np.isclose(imag_val, -1.0):
+                            amp_str = "-j"
+                        else:
+                            amp_str = f"{imag_val:.{precision}f}j"
+                    else:
+                        amp_str = f"({amplitude.real:.{precision}f} + {amplitude.imag:.{precision}f}j)"
 
-        if not terms:
-            return "0"
+                    global_basis = format(i, f'0{self.size}b')
+                    local_basis = "".join([global_basis[idx] for idx in part])
+                    terms.append(f"{amp_str}│{local_basis}❭")
 
-        result = ""
-        for i, term in enumerate(terms):
-            if i == 0:
-                result += term
-            else:
-                if term.startswith("-"):
-                    result += f" - {term[1:]}"
-                else:
-                    result += f" + {term}"
-        return result
+                block_str = ""
+                for j, term in enumerate(terms):
+                    if j == 0:
+                        block_str += term
+                    else:
+                        if term.startswith("-"):
+                            block_str += f" - {term[1:]}"
+                        else:
+                            block_str += f" + {term}"
+
+                partition_strings.append(f"({block_str})" if len(terms) > 1 else block_str)
+
+        return " ⊗ ".join(partition_strings)
 
     def __str__(self) -> str:
         """Allows printing the state directly using print(quantum_state)"""
         return self.to_dirac_string()
+
+    def _get_separable_partitions(self) -> list[list[int]]:
+        """Finds groups of qubits that are entangled with each other by
+        factoring out separable single qubits from left to right.
+        """
+        if self.size == 0:
+            return []
+
+        remaining_qubits = list(range(self.size))
+        partitions = []
+
+        current_state = self.state.copy()
+
+        while remaining_qubits:
+            q = remaining_qubits[0]
+
+            if len(remaining_qubits) == 1:
+                partitions.append([q])
+                break
+
+            matrix_2d = current_state.reshape(2, -1)
+            s = np.linalg.svd(matrix_2d, compute_uv=False)
+
+            if np.sum(s > 1e-9) == 1:
+                partitions.append([q])
+                remaining_qubits.pop(0)
+                row0_norm = np.linalg.norm(matrix_2d[0])
+                if row0_norm > 1e-9:
+                    current_state = matrix_2d[0] / row0_norm
+                else:
+                    current_state = matrix_2d[1] / np.linalg.norm(matrix_2d[1])
+            else:
+                partitions.append(list(remaining_qubits))
+                break
+
+        return partitions
 
     def apply_single_qubit_gate(self, gate: SingleQubitGate, target: int) -> None:
         """ Applies single qubit gate to state vector
