@@ -1,8 +1,8 @@
-Project Name: Slay the Ψre - A Quantum Video Game
+# Slay the Ψre - A Quantum Video Game
 
 Responsible PhD student: Damian Rovara (damian.rovara@tum.de)
 
-Description:
+## Description:
 
 In this project, you are tasked with developing a CLI-based video game based on quantum computing
 principles. “Slay the Ψre” is a Rogue-Like Deckbuilder (look up the terms if you have not heard them before)
@@ -29,7 +29,9 @@ Read through the instruction manual in the game in detail to make sure you under
 you can implement them correctly. Find “STUDENT-TODO” comments in the codebase to find the locations
 where you should start with your implementation. Follow the README file in the project to learn how to run
 the game.
-Completion Criteria:
+
+### Completion Criteria:
+
 1) Implement at least the following cards, as well as some additional creative cards (you may change exact
 details if necessary):
 - [X] Bloch: Gives some fixed amount of block (1 energy)
@@ -48,8 +50,18 @@ gimmicks.
 playthrough.
 5) Don’t make the game too easy! Play-test it thoroughly to make sure there are no bugs and that the
 difficulty is adequate.
-Programming Language(s): Python
-Papers to read: None?
+
+### Bonus Tasks
+- [+9] Even more cards |||||| Maybe add different base measurements??
+- [ ] Even more enemies
+- [ ] Even more bosses
+- [ ] Better graphics (currently, the battle-log looks a bit squished and more colors wouldn't hurt)
+- [ ] Money: Defeating enemies or winning events will earn you money, which can be used in shop Event Rooms to buy cards.
+- [ ] Card Upgrades: Implement upgraded versions of each card with stronger effects and Event Rooms where cards can be upgraded.
+- [ ] Relics: Implement special items that can be obtained that grant passive, permanent effects throughout the run (e.g. gain 1 more maximum energy)
+- [ ] New character classes: On the main menu screen, there is currently only the option to start a run as "The Ironket". Add other characters that have unique starting decks or relics.
+- [ ] Multi-Act adventure: Rather than having a single boss fight, implement an adventure with 3 consecutive acts players have to defeat in a single run, each with its own set of enemies and bosses getting more and more difficult. Of course, defeating bosses should then also provide extra powerful rewards.
+- [ ] Room Map: Currently, the player is just thrown from one room to the next. Implement a room map that is shown in-between rooms, allowing the player to see the layout of the whole adventure and maybe even providing multiple paths the player can choose between.
 
 
 ### Issues / To Discuss:

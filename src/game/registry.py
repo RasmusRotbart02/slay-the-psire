@@ -11,8 +11,17 @@ from typing import TYPE_CHECKING
 from src.game.cards.specific_cards.bloch import BlochCard
 from src.game.cards.specific_cards.cx_gate import CXGateCard
 from src.game.cards.specific_cards.measure import MeasureCard
+from src.game.cards.specific_cards.s_gate import SGateCard
+from src.game.cards.specific_cards.sdg_gate import SdgGateCard
 from src.game.cards.specific_cards.sx_gate import SXGateCard
 from src.game.cards.specific_cards.h_gate import HGateCard
+from src.game.cards.specific_cards.sxdg_gate import SXdgGateCard
+from src.game.cards.specific_cards.sy_gate import SYGateCard
+from src.game.cards.specific_cards.sydg_gate import SYdgGateCard
+from src.game.cards.specific_cards.t_gate import TGateCard
+from src.game.cards.specific_cards.tdg_gate import TdgGateCard
+from src.game.cards.specific_cards.x_gate import XGateCard
+from src.game.cards.specific_cards.y_gate import YGateCard
 from src.game.cards.specific_cards.z_gate import ZGateCard
 from src.game.cards.specific_cards.reset import ResetCard
 
@@ -35,7 +44,16 @@ ALL_CARDS = [
     SXGateCard(),
     HGateCard(),
     ZGateCard(),
-    ResetCard()
+    ResetCard(),
+    SGateCard(),
+    SdgGateCard(),
+    SXdgGateCard(),
+    SYGateCard(),
+    SYdgGateCard(),
+    TGateCard(),
+    TdgGateCard(),
+    XGateCard(),
+    YGateCard(),
     # Student-TODO add all added cards here.
 ]
 

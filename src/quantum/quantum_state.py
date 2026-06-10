@@ -48,13 +48,48 @@ H = (1 / np.sqrt(2)) * np.array([
     [1, -1]
 ], dtype=complex)
 
-# Multi-Qubit Gates
 SX = 0.5 * np.array([
     [1 + 1j, 1 - 1j],
     [1 - 1j, 1 + 1j]
 ], dtype=complex)
 
+SXdg = 0.5 * np.array([
+    [1 - 1j, 1 + 1j],
+    [1 + 1j, 1 - 1j]
+], dtype=complex)
 
+# S = SZ
+S = np.array([
+    [1, 0],
+    [0, 1j]
+], dtype=complex)
+
+Sdg = np.array([
+    [1, 0],
+    [0, -1j]
+], dtype=complex)
+
+SY = 1/np.sqrt(2) * np.array([
+    [1, -1],
+    [1,  1]
+], dtype=complex)
+
+SYdg = 1/np.sqrt(2) * np.array([
+    [1,  1],
+    [-1, 1]
+], dtype=complex)
+
+T = np.array([
+    [1, 0],
+    [0, (1 + 1j) / np.sqrt(2)]
+], dtype=complex)
+
+Tdg = np.array([
+    [1, 0],
+    [0, (1 - 1j) / np.sqrt(2)]
+], dtype=complex)
+
+# CZ,CS ??
 
 
 class SingleQubitGate(Enum):
@@ -63,6 +98,13 @@ class SingleQubitGate(Enum):
     Z = auto()
     H = auto()
     SX = auto()
+    SXdg = auto()
+    S = auto()
+    Sdg = auto()
+    SY = auto()
+    SYdg = auto()
+    T = auto()
+    Tdg = auto()
 
 class MultiQubitGate(Enum):
     CX = auto()
