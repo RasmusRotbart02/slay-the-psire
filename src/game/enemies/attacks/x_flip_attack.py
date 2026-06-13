@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, override
 
 from src.game.enemies.attacks.attack import Attack
 from src.rendering import TextAlign
+from src.quantum.quantum_state import SingleQubitGate
 
 if TYPE_CHECKING:
     from src.game.enemies.enemy import Enemy
@@ -25,4 +26,9 @@ class XFlipAttack(Attack):
         # Student-TODO: Implement the logic for the X-Flip attack
         # so that the enemy flips their own qubit's state with
         # an X gate.
+        target_idx = game_data.battle_manager.enemies.index(user)
+        game_data.battle_manager.quantum_state.apply_single_qubit_gate(
+            SingleQubitGate.X,
+            target_idx
+        )
         game_data.battle_manager.log_action(f"{user.name} performs an X-Flip.")
