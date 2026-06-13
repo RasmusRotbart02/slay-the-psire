@@ -65,8 +65,6 @@ difficulty is adequate.
 
 
 ### Issues / To Discuss:
-- [X] Game in deadend when CX card is used but only 1 enemy is remaining -> if enemycount < 2: lock cx card
-
 - [ ] How to interpret reset card? 
     - currently entire room reset to 0 state (all enemies) -> this makes more sense to me ???
     - optionally apply only to one 1 enemy / qubit and 
@@ -108,5 +106,8 @@ difficulty is adequate.
 █ └──────────┘  └──────────┘                                            └──────────────┘ ┃              █
 █▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄█
 
-
+- []    Found Error:
+        Currently, we start with 11 cards in our deck and in each room after every turn, the players hand is filled up to 5 cards from the remaining
+        cards in the deck. If the deck is depleted, the game crashes. E.g. if we used up 7 cards we cant fill up to 5 in our hand anymore
+        -> I am going to fix this by transitioning to game over probably, makes the most sense to me
 
