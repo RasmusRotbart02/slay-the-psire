@@ -46,6 +46,15 @@ def test_H_normalized():
     qs.apply_single_qubit_gate(SingleQubitGate.H, 0)
     assert qs._is_normalized()
 
+def test_Z_then_H_on_plus_gives_one():
+    """The combo: H -> Z -> H deterministically gives |1> (kills enemy)"""
+    qs = QuantumState(1)
+    qs.apply_single_qubit_gate(SingleQubitGate.H, 0)  # |0> -> |+>
+    qs.apply_single_qubit_gate(SingleQubitGate.Z, 0)  # |+> -> |->
+    qs.apply_single_qubit_gate(SingleQubitGate.H, 0)  # |-> -> |1>
+    expected = np.array([0 + 0j, 1 + 0j])
+    assert np.allclose(qs.state, expected)
+
 def test_cx_00_unchanged():
     qs = QuantumState(2)
     qs.apply_cx_gate(control=0, target=1)
@@ -75,7 +84,6 @@ def test_H_CX_creates_bell_state():
     expected = np.array([1/np.sqrt(2), 0, 0, 1/np.sqrt(2)])
     assert np.allclose(qs.state, expected)
     assert qs._is_normalized()
-
 
 # ----------------------  Measurement Tests ----------------------  
 def test_H_measurement():
