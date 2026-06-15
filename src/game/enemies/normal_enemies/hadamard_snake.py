@@ -16,9 +16,9 @@ if TYPE_CHECKING:
 H_SNAKE_TEXT = r"""  
 {HH}
 \__/
-|^|         /\
-| |________/ /
-\___________/
+|^|      /\
+| |_____/ /
+\________/
 
 """.strip("\n")  # Credit: https://ascii.co.uk/art/snake (Peter Bier)
 

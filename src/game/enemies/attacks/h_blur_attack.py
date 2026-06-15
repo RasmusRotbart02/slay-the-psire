@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, override
 
 from src.game.enemies.attacks.attack import Attack
 from src.rendering import TextAlign
-from src.quantum.quantum_state import SingleQubitGate
+from src.quantum.gates import SingleQubitGate
 
 if TYPE_CHECKING:
     from src.game.enemies.enemy import Enemy

@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, override
 
 from src.game.cards.card import Card
+from src.quantum.gates import SingleQubitGate
 
 if TYPE_CHECKING:
     from src.game.enemies.enemy import Enemy
@@ -26,7 +27,8 @@ class CXGateCard(Card):
         # Get the idx of the control and target enemy (assuming control has idx 0)
         control_idx = game_data.battle_manager.enemies.index(targets[0])
         target_idx = game_data.battle_manager.enemies.index(targets[1])
-        game_data.battle_manager.quantum_state.apply_cx_gate(
+        game_data.battle_manager.quantum_state.apply_controlled_gate(
+            SingleQubitGate.X,
             control_idx,
             target_idx
         )
