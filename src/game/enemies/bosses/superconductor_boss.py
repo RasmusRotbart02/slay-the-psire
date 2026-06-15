@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, override
 
 from src.game.enemies.attacks.normal_attack import NormalAttack
 from src.game.enemies.attacks.superposition_attack import SuperpositionAttack
+from src.game.enemies.attacks.noise_attack import NoiseAttack
 from src.game.enemies.bosses.boss import Boss
 from src.rendering import Color
 
@@ -19,6 +20,7 @@ bringing RESETS to reduce idle time.
 """.strip("\n")
 
 SUPERCONDUCTOR_ICON = """
+
 ║╰╯╰╯╰╯╰╯╰╯║
 ╚═╗      ╔═╝
   ╚═╗  ╔═╝
@@ -40,15 +42,17 @@ class SuperconductorBoss(Boss):
                 SuperpositionAttack([10, 5], [0.707, 0.707]),
             ],
         )
+        self.noise_attack = NoiseAttack()
         self.invalid_selection = None
 
     @override
     def render(self, x: int, y: int, renderer: Renderer) -> None:
+        renderer.draw_figure(x, y, SUPERCONDUCTOR_ICON, color=Color.light_magenta)
         pass  # TODO
 
     @override
     def get_rendered_size(self) -> tuple[int, int]:
-        return 1, 1  # TODO
+        return 14, 5 # TODO
 
     @override
     def copy(self) -> Enemy:
@@ -57,3 +61,8 @@ class SuperconductorBoss(Boss):
     @override
     def render_icon(self, x: int, y: int, renderer: Renderer) -> None:
         renderer.draw_figure(x + 2, y + 2, SUPERCONDUCTOR_ICON, color=Color.yellow)
+
+    @override
+    def use_attack(self, game_data):
+        super().use_attack(game_data)
+        self.noise_attack.use(self, game_data)
