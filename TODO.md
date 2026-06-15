@@ -43,9 +43,9 @@ details if necessary):
 - [X] z: Z gate, usefule when in |+> state (0 energy)
 2) Implement at least 4 new normal enemies and 3 boss enemies with their own sets of attacks and
 gimmicks.
-- [1/4] enemies
+- [2/4] enemies
 - [0/3] bosses
-3) Implement a statevector simulator to run all the operations required above.
+3) [X] Implement a statevector simulator to run all the operations required above.
 4) Implement at least one creative “Event Room” where players can make choices that affect their current
 playthrough.
 5) Don’t make the game too easy! Play-test it thoroughly to make sure there are no bugs and that the

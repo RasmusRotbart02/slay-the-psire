@@ -29,6 +29,7 @@ from src.game.enemies.bosses.boss import Boss
 from src.game.enemies.bosses.superconductor_boss import SuperconductorBoss
 from src.game.enemies.normal_enemies.x_spider import XSpiderEnemy
 from src.game.enemies.normal_enemies.z_spider import ZSpiderEnemy
+from src.game.enemies.normal_enemies.pauli_parasite import PauliParasiteEnemy
 from src.game.enemies.normal_enemies.hadamard_snake import HadamardSnakeEnemy
 from src.game.events.heal_event import HealEvent
 from src.game.rooms.battle_room import BattleRoom
@@ -74,7 +75,8 @@ POSSIBLE_CARD_REWARDS = [
 
 BATTLE_ROOMS = [
     BattleRoom("ZX Lair", [XSpiderEnemy(), ZSpiderEnemy()]),
-    BattleRoom("H Snake Pit", [HadamardSnakeEnemy(), HadamardSnakeEnemy()])
+    BattleRoom("Snake Pit", [HadamardSnakeEnemy()]),
+    BattleRoom("Noise Chamber", [PauliParasiteEnemy()])
     # Student-TODO add further battle rooms here.
 ]
 
