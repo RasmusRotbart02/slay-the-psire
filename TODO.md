@@ -43,7 +43,7 @@ details if necessary):
 - [X] z: Z gate, usefule when in |+> state (0 energy)
 2) Implement at least 4 new normal enemies and 3 boss enemies with their own sets of attacks and
 gimmicks.
-- [2/4] enemies
+- [3/4] enemies
 - [0/3] bosses
 3) [X] Implement a statevector simulator to run all the operations required above.
 4) Implement at least one creative “Event Room” where players can make choices that affect their current
@@ -73,7 +73,7 @@ difficulty is adequate.
 - [X] How to represent the state of a room?
     - display all qubits as entangled even if just 2/3 are? -> |010> vs |01> * |0> -> maybe add a enum (lose, partial, full)
     - just display basic states, e.g. |+>, |0> or display probabilites as well 50% |0> / 50% |1> -> 2. would be better i think
-- [?] fix CX gate bug should be 1 not 0
+- [X] fix CX gate bug should be 1 not 0 -> CX Gate should on 0 bit dies not execute, so 0, 0 should be correct
 ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
 █                                                                                                       █
 █ ╔═══════════════════════════════════════════════════════════════════════════════════════════════════╗ █
@@ -111,3 +111,4 @@ difficulty is adequate.
         cards in the deck. If the deck is depleted, the game crashes. E.g. if we used up 7 cards we cant fill up to 5 in our hand anymore
         -> I am going to fix this by transitioning to game over probably, makes the most sense to me
 
+- []    In QuantumState for entangled bits, if one gets measured to 1 and the other collapses to 1 as well, both enemies should be defeated
