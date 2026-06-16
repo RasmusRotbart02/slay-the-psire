@@ -4,46 +4,117 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, override
 
+from src.game.enemies.attacks.attack import Attack
 from src.game.enemies.attacks.normal_attack import NormalAttack
 from src.game.enemies.attacks.superposition_attack import SuperpositionAttack
-from src.game.enemies.attacks.x_flip_attack import XFlipAttack
+from src.game.enemies.attacks.entangle_attack import EntangleAttack
 from src.game.enemies.enemy import Enemy
+#from src.game.game_data import GameData
 
 if TYPE_CHECKING:
     from src.rendering import Renderer
+    from src.game.game_data import GameData
 
-TWISTED_VINES = r"""
+VINES_SINGLE1 = r"""
     /\
    / / >
  < \ \
    / / >
-  <\ \>
-   /_/
+  <\ \>  
+   /_/        
 """.strip("\n")  # Credit: https://gemini.google.com
 
-class TwistedVinesEnemy(Enemy):
-    """'Twisted-Vines' that has a chance to entangle its state."""
+VINES_SINGLE2 = r"""
+    
+         ____ 
+       -/ ___\>
+     __/ / 
+   </ __/>     
+   /_/-     
+""".strip("\n")
 
-    def __init__(self) -> None:
+VINES_ENTANGLED = r"""
+                @
+        @      ╱╱>       
+       <╲╲___╱╱          
+         \––@╲╲ 
+           ╱╱ ╲╲>
+""".strip("\n")
+
+class TwistedVinesEnemy(Enemy):
+    """'Twisted-Vines' that has a chance to entangle its state and become more powerful."""
+    
+    def __init__(self, is_primary:bool) -> None:
         """Initialize the 'Twisted-Vines' enemy."""
-        super().__init__(
-            "Twisted Vine",
-            [
-                # Entangle 
-                NormalAttack(4),
-                SuperpositionAttack([7, 1], [0.707, 0.707]),
-                XFlipAttack(),
-            ],
-        )
+        self.is_entangled = False
+        self.is_primary = is_primary
+        self.turn_count = 0  
+        
+        if is_primary:
+            attacks = [
+                EntangleAttack(),
+                NormalAttack(3),       # weak before entangle
+                NormalAttack(6),       # strong after entangle
+            ]
+        else:
+            attacks = [
+                NormalAttack(2),       # weak before entangle
+                NormalAttack(5),       # strong after entangle
+            ]
+        
+        super().__init__("Twisted Vine", attacks)
 
     @override
     def render(self, x: int, y: int, renderer: Renderer) -> None:
-        renderer.draw_figure(x, y, TWISTED_VINES)
+        if self.is_entangled and not self.is_primary:
+            return
+        elif self.is_entangled and self.is_primary:
+            renderer.draw_figure(x + 8, y, VINES_ENTANGLED)
+        elif not self.is_entangled and self.is_primary:
+            renderer.draw_figure(x, y, VINES_SINGLE1)
+        else:
+            renderer.draw_figure(x, y, VINES_SINGLE2)
 
     @override
     def get_rendered_size(self) -> tuple[int, int]:
+        if not self.is_primary and self.is_entangled:
+            return 0,0
         return 10, 5
 
     @override
     def copy(self) -> Enemy:
-        return TwistedVinesEnemy()
+        return TwistedVinesEnemy(self.is_primary)
+    
+
+    @override
+    def choose_next_attack(self, attack_index: int = -1) -> Attack:
+        self.turn_count += 1
+        if self.is_primary:
+            if self.turn_count == 1:
+                self.intended_attack = self.possible_attacks[0] # Entangle if not yet entangled
+            elif self.is_entangled:
+                self.intended_attack = self.possible_attacks[2]  
+            else:
+                self.intended_attack = self.possible_attacks[1]  
+        else:
+            if self.is_entangled:
+                self.intended_attack = self.possible_attacks[1]  
+            else:
+                self.intended_attack = self.possible_attacks[0]  
+        
+        return self.intended_attack
+    
+    @override
+    def use_attack(self, game_data: GameData) -> None:
+        super().use_attack(game_data)
+        # Check if this vine's qubit is now entangled with another
+        partitions = game_data.battle_manager.quantum_state._get_separable_partitions()
+        my_idx = game_data.battle_manager.enemies.index(self)
+        for partition in partitions:
+            if my_idx in partition and len(partition) > 1:
+                self.is_entangled = True
+                return
+            
+
+
+
