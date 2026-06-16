@@ -32,6 +32,7 @@ from src.game.enemies.normal_enemies.z_spider import ZSpiderEnemy
 from src.game.enemies.normal_enemies.pauli_parasite import PauliParasiteEnemy
 from src.game.enemies.normal_enemies.hadamard_snake import HadamardSnakeEnemy
 from src.game.enemies.normal_enemies.twisted_vines import TwistedVinesEnemy
+from src.game.enemies.normal_enemies.ominous_egg import OminousEggEnemy
 from src.game.events.heal_event import HealEvent
 from src.game.rooms.battle_room import BattleRoom
 from src.game.rooms.event_room import EventRoom
@@ -75,10 +76,11 @@ POSSIBLE_CARD_REWARDS = [
 ]
 
 BATTLE_ROOMS = [
-    BattleRoom("ZX Lair", [XSpiderEnemy(), ZSpiderEnemy()]),
-    BattleRoom("Snake Pit", [HadamardSnakeEnemy()]),
-    BattleRoom("Mystic Cave", [PauliParasiteEnemy()]),
-    BattleRoom("Overgrown Gardens", [TwistedVinesEnemy(True), TwistedVinesEnemy(False)]),
+    #BattleRoom("ZX Lair", [XSpiderEnemy(), ZSpiderEnemy()]),
+    #BattleRoom("Snake Pit", [HadamardSnakeEnemy()]),
+    #BattleRoom("Mystic Cave", [PauliParasiteEnemy()]),
+    #BattleRoom("Overgrown Gardens", [TwistedVinesEnemy(True), TwistedVinesEnemy(False)]),
+    BattleRoom("Dormant Nest", [OminousEggEnemy()]),
     # Student-TODO add further battle rooms here.
 ]
 
