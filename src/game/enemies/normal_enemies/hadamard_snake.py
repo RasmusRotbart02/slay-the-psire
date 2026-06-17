@@ -8,6 +8,7 @@ from src.game.enemies.attacks.normal_attack import NormalAttack
 from src.game.enemies.attacks.superposition_attack import SuperpositionAttack
 from src.game.enemies.attacks.h_blur_attack import HBlurAttack
 from src.game.enemies.enemy import Enemy
+from src.rendering import Color
 
 if TYPE_CHECKING:
     from src.rendering import Renderer
@@ -38,7 +39,7 @@ class HadamardSnakeEnemy(Enemy):
 
     @override
     def render(self, x: int, y: int, renderer: Renderer) -> None:
-        renderer.draw_figure(x, y, H_SNAKE_TEXT)
+        renderer.draw_figure(x, y, H_SNAKE_TEXT, color=Color.green)
 
     @override
     def get_rendered_size(self) -> tuple[int, int]:
