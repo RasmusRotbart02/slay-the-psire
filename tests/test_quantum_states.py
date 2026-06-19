@@ -57,21 +57,21 @@ def test_Z_then_H_on_plus_gives_one():
 
 def test_cx_00_unchanged():
     qs = QuantumState(2)
-    qs.apply_cx_gate(control=0, target=1)
+    qs.apply_controlled_gate(SingleQubitGate.X, control=0, target=1)
     expected = np.array([1 + 0j, 0 + 0j, 0 + 0j, 0 + 0j]) # state |00>
     assert np.allclose(qs.state, expected)
 
 def test_cx_10_flips_to_11():
     qs = QuantumState(2)
     qs.apply_single_qubit_gate(SingleQubitGate.X, 0)
-    qs.apply_cx_gate(control=0, target=1) # |10> -> |11>
+    qs.apply_controlled_gate(SingleQubitGate.X, control=0, target=1) # |10> -> |11>
     expected = np.array([0 + 0j, 0 + 0j, 0 + 0j, 1 + 0j]) # state |11>
     assert np.allclose(qs.state, expected)
 
 def test_cx_010_flips_to_110():
     qs = QuantumState(3)
     qs.apply_single_qubit_gate(SingleQubitGate.X, 1) # new state: |010>
-    qs.apply_cx_gate(control=1, target=0) # |010> -> |110>
+    qs.apply_controlled_gate(SingleQubitGate.X, control=1, target=0) # |010> -> |110>
     expected = np.array([0 + 0j, 0 + 0j, 0 + 0j, 0 + 0j,
                          0 + 0j, 0 + 0j, 1 + 0j, 0 + 0j]) # state |110> 
     assert np.allclose(qs.state, expected)
@@ -80,7 +80,7 @@ def test_H_CX_creates_bell_state():
     """H on q0 then CX creates the Bell state 1/√2 (|00> + |11>)"""
     qs = QuantumState(2)
     qs.apply_single_qubit_gate(SingleQubitGate.H, 0)
-    qs.apply_cx_gate(control=0, target=1)
+    qs.apply_controlled_gate(SingleQubitGate.X, control=0, target=1)
     expected = np.array([1/np.sqrt(2), 0, 0, 1/np.sqrt(2)])
     assert np.allclose(qs.state, expected)
     assert qs._is_normalized()
@@ -125,7 +125,7 @@ def test_bell_state_collapses_correctly():
     for _ in range(TRIALS):
         qs = QuantumState(2)
         qs.apply_single_qubit_gate(SingleQubitGate.H, 0)
-        qs.apply_cx_gate(control=0, target=1)  # 1/√2(|00> + |11>)
+        qs.apply_controlled_gate(SingleQubitGate.X, control=0, target=1)  # 1/√2(|00> + |11>)
         
         result = qs.measure(0)
         assert qs._is_normalized()
