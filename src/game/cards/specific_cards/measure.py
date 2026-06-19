@@ -24,10 +24,27 @@ class MeasureCard(Card):
         # "measure" card to measure th target's qubit and
         # only kill it if the outcome is 1.
         assert len(targets) == 1, "Invalid number of targets"
-        target_idx = game_data.battle_manager.enemies.index(targets[0])
-        if game_data.battle_manager.quantum_state.measure(target_idx) == 1.0:
-            game_data.battle_manager.kill_enemy(targets[0])
+        quantum_state = game_data.battle_manager.quantum_state
 
+        target_idx = game_data.battle_manager.enemies.index(targets[0])
+        if quantum_state.measure(target_idx):
+            game_data.battle_manager.kill_enemy(targets[0])
+            self._check_collapsed_entangled_enemies(game_data)
+
+
+    def _check_collapsed_entangled_enemies(self, game_data: GameData) -> None:
+        """After a kill, check if any remaining enemy collapsed to |1> due to entanglement."""
+        quantum_state = game_data.battle_manager.quantum_state
+        killed_one = True
+        while killed_one:
+            killed_one = False
+            for enemy in list(game_data.battle_manager.enemies):
+                idx = game_data.battle_manager.enemies.index(enemy)
+                if quantum_state.get_probability_one(idx) >= 0.999:
+                    quantum_state.measure(idx) # Will return True
+                    game_data.battle_manager.kill_enemy(enemy)
+                    killed_one = True
+                    break  # check all enemies once one was killed
 
     @override
     def get_num_targets(self) -> int:

@@ -32,7 +32,7 @@ class QuantumState:
         """
         self.size = size
         self.state = np.zeros(2**size, dtype=complex)
-        self.is_entangled = False
+        self.possibly_entangled = False
         # Start in state |00...0>
         self.state[0] = 1.0
 
@@ -55,7 +55,7 @@ class QuantumState:
         # CX = c + t
         # c = (P0 [at control idc] ⊗ I ⊗ ... ⊗ I)
         # t = (P1 [at control idc] ⊗ ... ⊗ X [at target idc] ⊗ ... ⊗ I)
-        
+        self.possibly_entangled = True
         c_matrices = [PROJECTOR_0 if j == control else I for j in range(self.size)]
         t_matrices = [PROJECTOR_1 if j == control 
                       else SINGLE_QUBIT_MATRIX[gate] if j == target
@@ -67,6 +67,11 @@ class QuantumState:
             c_operator = np.kron(c_operator, c_matrices[i])
             t_operator = np.kron(t_operator, t_matrices[i])
         self.state = (c_operator + t_operator) @ self.state 
+
+    def get_probability_one(self, target: int) -> float:
+        """Returns P(|1>) for the given qubit without collapsing the state."""
+        mask_1 = (np.arange(2**self.size) >> (self.size - 1 - target)) & 1
+        return np.sum(np.abs(self.state[mask_1 == 1])**2)
 
     def reset_state(self) -> None:
         """Resets the state vector to 0 state."""
@@ -101,7 +106,7 @@ class QuantumState:
         """Allows printing the state directly using print(quantum_state)"""
         return self.to_dirac_string()
 
-    def to_dirac_string(self, precision: int = 4) -> str:
+    def to_dirac_string(self, precision: int = 2) -> str:
         """Returns a string representation of the quantum state in Dirac notation.
 
         Separable qubits are rendered individually (e.g. "│0❭ ⊗ │0❭").
