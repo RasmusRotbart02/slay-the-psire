@@ -69,7 +69,7 @@ class TwistedVinesEnemy(Enemy):
         if self.is_entangled and not self.is_primary:
             return
         elif self.is_entangled and self.is_primary:
-            renderer.draw_figure(x + 8, y, VINES_ENTANGLED)
+            renderer.draw_figure(x, y, VINES_ENTANGLED)
         elif not self.is_entangled and self.is_primary:
             renderer.draw_figure(x, y, VINES_SINGLE1)
         else:
@@ -79,7 +79,9 @@ class TwistedVinesEnemy(Enemy):
     def get_rendered_size(self) -> tuple[int, int]:
         if not self.is_primary and self.is_entangled:
             return 0,0
-        return 10, 5
+        if self.is_entangled:
+            return 12, 5
+        return 14, 5
 
     @override
     def copy(self) -> Enemy:
@@ -107,14 +109,13 @@ class TwistedVinesEnemy(Enemy):
     @override
     def use_attack(self, game_data: GameData) -> None:
         super().use_attack(game_data)
-        # Check if this vine's qubit is now entangled with another
+        self._update_entanglement_status(game_data)
+    
+    def _update_entanglement_status(self, game_data: GameData) -> None:
+        """Checks current entanglement state and updates the entanglement status."""
         partitions = game_data.battle_manager.quantum_state._get_separable_partitions()
         my_idx = game_data.battle_manager.enemies.index(self)
-        for partition in partitions:
-            if my_idx in partition and len(partition) > 1:
-                self.is_entangled = True
-                return
-            
+        self.is_entangled = any(my_idx in p and len(p) > 1 for p in partitions)
 
 
 
