@@ -81,22 +81,8 @@ difficulty is adequate.
         cards in the deck. If the deck is depleted, the game crashes. E.g. if we used up 7 cards we cant fill up to 5 in our hand anymore
         -> I am going to fix this by transitioning to game over probably, makes the most sense to me
 
-- [ ]   In QuantumState for entangled bits, if one gets measured to 1 and the other collapses to 1 as well, both enemies 
+- [X]   In QuantumState for entangled bits, if one gets measured to 1 and the other collapses to 1 as well, both enemies 
         should be defeated (currently not the case).
 
-- [ ]   Some error when applying gate (SX) to twisted vines when entangled.
-        File "/home/erpel/Documents/Semester_2/Quantum_Computing_Lab/Project/slay-the-psire/src/scenes/room_scene.py", line 56, in draw
-            self.room.render(self.game_data, renderer)
-            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-        File "/home/erpel/Documents/Semester_2/Quantum_Computing_Lab/Project/slay-the-psire/src/game/rooms/battle_room.py", line 109, in render
-            y_end_2 = _render_enemies(game_data, renderer)
-        File "/home/erpel/Documents/Semester_2/Quantum_Computing_Lab/Project/slay-the-psire/src/game/rooms/battle_room.py", line 201, in _render_enemies
-            game_data.battle_manager.quantum_state.render(center_x, bottom_y, renderer)
-            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-        File "/home/erpel/Documents/Semester_2/Quantum_Computing_Lab/Project/slay-the-psire/src/quantum/quantum_state.py", line 202, in render
-            renderer.draw_text(x, y, self.__str__(), text_align=TextAlign.center)
-            ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-        File "/home/erpel/Documents/Semester_2/Quantum_Computing_Lab/Project/slay-the-psire/src/rendering.py", line 171, in draw_text
-            self.character_buffer[y][x + i] = symbol
-            ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
-        IndexError: list assignment index out of range
+
+- [ ]  Twisted Vines display currently buggy when entangled state is resolved (via CX gate). Maybe convert it into a boss enemy also?
