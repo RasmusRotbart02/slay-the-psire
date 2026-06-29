@@ -51,7 +51,7 @@ class OminousEggEnemy(Enemy):
         Ones hatched it deals massive damage."""
 
     def __init__(self) -> None:
-        """Initialize the 'Pauli-Parasite' enemy."""
+        """Initialize the 'Ominous Egg' enemy."""
         self.turn_count = 0
         super().__init__(
             "Ominous Egg",

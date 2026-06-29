@@ -50,7 +50,7 @@ class RedQublingEnemy(Enemy):
     """'Red Qubling' is a normal enemy that has a chance to grow and increase its damage."""
 
     def __init__(self) -> None:
-        """Initialize the 'X-Spider' enemy."""
+        """Initialize the 'Red Qubling' enemy."""
         super().__init__(
             "Red Qubling",
             [
