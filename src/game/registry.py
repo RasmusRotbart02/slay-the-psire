@@ -77,7 +77,7 @@ POSSIBLE_CARD_REWARDS = [
 
 BATTLE_ROOMS = [
     BattleRoom("ZX Lair", [XSpiderEnemy(), ZSpiderEnemy()]),
-    BattleRoom("Snake Pit", [HadamardSnakeEnemy()]),
+    #BattleRoom("Snake Pit", [HadamardSnakeEnemy()]),
     BattleRoom("Mystic Cave", [PauliParasiteEnemy()]),
     BattleRoom("Overgrown Gardens", [TwistedVinesEnemy(True), TwistedVinesEnemy(False)]),
     BattleRoom("Dormant Nest", [OminousEggEnemy()]),

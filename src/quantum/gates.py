@@ -50,7 +50,7 @@ def rz(theta: float) -> np.ndarray:
     ], dtype=complex)
     return mat
 
-# ── Utility Helpers ──────────────────────────────────────────────────────────
+# ── Look-Up ──────────────────────────────────────────────────────────
 
 class SingleQubitGate(Enum):
     X = auto()

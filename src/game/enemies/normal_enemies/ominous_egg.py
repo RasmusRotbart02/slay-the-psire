@@ -89,7 +89,7 @@ class OminousEggEnemy(Enemy):
         # After 2 turns where egg was not defeated
         # a dino hatches which deals significat damage
         else:
-            self.name = "Schroedino"
+            self.name = "Schrödino"
             self.intended_attack = self.possible_attacks[1]
         
         return self.intended_attack
