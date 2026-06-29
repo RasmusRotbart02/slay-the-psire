@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING
+import random
 
 MAX_HAND_SIZE = 5
 
@@ -53,6 +54,9 @@ class PlayerCharacter(ABC):
         self.max_energy = 3
         self.current_energy = self.max_energy
         self.current_block = 0
+        
+        self.fidelity = 1.0
+        self.fidelity_per_turn = 0.1
 
     @abstractmethod
     def render(self, x: int, y: int, renderer: Renderer) -> None:
@@ -85,6 +89,8 @@ class PlayerCharacter(ABC):
         self.current_deck = self.full_deck.copy()
         self.current_deck.shuffle()
         self.current_discard_pile = []
+        # Reset is optional
+        #self.fidelity = 1.0
 
     def start_turn(self) -> None:
         """Start a new turn for the player character."""
@@ -101,6 +107,7 @@ class PlayerCharacter(ABC):
         self.current_energy = self.max_energy
 
         self.current_block = 0
+        self.fidelity = min(self.fidelity + self.fidelity_per_turn, 1.0)
 
     def end_turn(self) -> None:
         """End the current turn for the player character."""
@@ -129,3 +136,7 @@ class PlayerCharacter(ABC):
             amount (int): The amount of health to heal.
         """
         self.current_health = min(self.max_health, self.current_health + amount)
+
+    def gate_fails(self) -> bool:
+        """Returns True if a gate fails due to low fidelity."""
+        return random.random() > self.fidelity

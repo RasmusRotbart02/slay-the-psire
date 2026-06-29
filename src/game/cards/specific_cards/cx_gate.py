@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, override
 
 from src.game.cards.card import Card
+from src.game.cards.gate_card import GateCard
 from src.quantum.gates import SingleQubitGate
 
 if TYPE_CHECKING:
@@ -12,7 +13,7 @@ if TYPE_CHECKING:
     from src.game.game_data import GameData
 
 
-class CXGateCard(Card):
+class CXGateCard(GateCard):
     """Represents the 'CX Gate' card, which applies a CX gate to 2 target enemies."""
 
     def __init__(self) -> None:
@@ -21,16 +22,13 @@ class CXGateCard(Card):
 
     @override
     def use(self, targets: list[Enemy], game_data: GameData) -> None:
-        # Student-TODO: Implement the `use` method for the
-        # "cx" card to apply a CX gate to the target qubits.
-        
-        # Get the idx of the control and target enemy (assuming control has idx 0)
         control_idx = game_data.battle_manager.enemies.index(targets[0])
         target_idx = game_data.battle_manager.enemies.index(targets[1])
-        game_data.battle_manager.quantum_state.apply_controlled_gate(
+        self._apply_with_fidelity(
             SingleQubitGate.X,
-            control_idx,
-            target_idx
+            target_idx,
+            game_data,
+            control_idx=control_idx,
         )
 
     @override

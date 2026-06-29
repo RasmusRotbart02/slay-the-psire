@@ -16,7 +16,7 @@ class ResetCard(Card):
 
     def __init__(self) -> None:
         """Initializes the 'Reset' card."""
-        super().__init__("Reset", "Reset room to 0 state.", 0)
+        super().__init__("Reset", "Reset all to 0.", 0)
 
     @override
     def use(self, targets: list[Enemy], game_data: GameData) -> None:
