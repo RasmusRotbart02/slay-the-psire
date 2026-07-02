@@ -36,6 +36,7 @@ from src.game.enemies.normal_enemies.pauli_parasite import PauliParasiteEnemy
 from src.game.enemies.normal_enemies.hadamard_snake import HadamardSnakeEnemy
 from src.game.enemies.normal_enemies.twisted_vines import TwistedVinesEnemy
 from src.game.enemies.normal_enemies.ominous_egg import OminousEggEnemy
+from src.game.events.beamsplitt import BeamSplitterEvent
 from src.game.events.heal_event import HealEvent
 from src.game.rooms.battle_room import BattleRoom
 from src.game.rooms.event_room import EventRoom
@@ -98,6 +99,7 @@ BATTLE_ROOMS = [
 
 EVENT_ROOMS = [
     EventRoom(HealEvent()),
+    EventRoom(BeamSplitterEvent())
     # Student-TODO add further event rooms here.
 ]
 
