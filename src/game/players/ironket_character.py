@@ -41,8 +41,8 @@ class IronketCharacter(PlayerCharacter):
     @override
     def get_starting_deck(self) -> Deck:
         return Deck(
-            [BlochCard() for _ in range(5)]
-            + [MeasureCard() for _ in range(2)]
-            + [SXGateCard() for _ in range(3)]
+            [BlochCard() for _ in range(3)]
+            + [MeasureCard() for _ in range(10)]
+            + [SXGateCard() for _ in range(10)]
             + [CXGateCard() for _ in range(1)]
         )

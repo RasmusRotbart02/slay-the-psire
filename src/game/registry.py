@@ -26,6 +26,9 @@ from src.game.cards.specific_cards.z_gate import ZGateCard
 from src.game.cards.specific_cards.reset import ResetCard
 
 from src.game.enemies.bosses.boss import Boss
+from src.game.enemies.bosses.boss_1 import EntropyEngineBoss
+from src.game.enemies.bosses.boss_2 import EntanglerBoss
+from src.game.enemies.bosses.boss_3 import EventHorizonBoss
 from src.game.enemies.bosses.superconductor_boss import SuperconductorBoss
 from src.game.enemies.normal_enemies.x_spider import XSpiderEnemy
 from src.game.enemies.normal_enemies.z_spider import ZSpiderEnemy
@@ -65,13 +68,22 @@ CARDS_BY_NAME = {card.name: card for card in ALL_CARDS}
 
 
 POSSIBLE_CARD_REWARDS = [
-    BlochCard(),
+BlochCard(),
     CXGateCard(),
     MeasureCard(),
     SXGateCard(),
     HGateCard(),
     ZGateCard(),
-    ResetCard()
+    ResetCard(),
+    SGateCard(),
+    SdgGateCard(),
+    SXdgGateCard(),
+    SYGateCard(),
+    SYdgGateCard(),
+    TGateCard(),
+    TdgGateCard(),
+    XGateCard(),
+    YGateCard(),
     # Student-TODO add further card rewards here.
 ]
 
@@ -91,6 +103,9 @@ EVENT_ROOMS = [
 
 BOSSES = [
     SuperconductorBoss(),
+    EventHorizonBoss(),
+    EntropyEngineBoss(),
+    EntanglerBoss(),
     # Student-TODO add your bosses here.
 ]
 
