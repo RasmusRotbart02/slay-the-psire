@@ -36,6 +36,8 @@ from src.game.enemies.normal_enemies.pauli_parasite import PauliParasiteEnemy
 from src.game.enemies.normal_enemies.hadamard_snake import HadamardSnakeEnemy
 from src.game.enemies.normal_enemies.twisted_vines import TwistedVinesEnemy
 from src.game.enemies.normal_enemies.ominous_egg import OminousEggEnemy
+from src.game.enemies.normal_enemies.qubling import RedQublingEnemy, GreenQublingEnemy 
+
 from src.game.events.beamsplitt import BeamSplitterEvent
 from src.game.events.heal_event import HealEvent
 from src.game.rooms.battle_room import BattleRoom
@@ -94,6 +96,10 @@ BATTLE_ROOMS = [
     BattleRoom("Mystic Cave", [PauliParasiteEnemy()]),
     BattleRoom("Overgrown Gardens", [TwistedVinesEnemy(True), TwistedVinesEnemy(False)]),
     BattleRoom("Dormant Nest", [OminousEggEnemy()]),
+    
+    # BattleRoom("Noice Chamber 1", [RedQublingEnemy(), GreenQublingEnemy()]),
+    # BattleRoom("Noice Chamber 2", [GreenQublingEnemy(), GreenQublingEnemy()]),
+    # BattleRoom("Noice Chamber 3", [RedQublingEnemy(), RedQublingEnemy()])
     # Student-TODO add further battle rooms here.
 ]
 

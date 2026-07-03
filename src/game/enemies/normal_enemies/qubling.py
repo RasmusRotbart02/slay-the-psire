@@ -47,16 +47,17 @@ class GreenQublingEnemy(Enemy):
 
 
 class RedQublingEnemy(Enemy):
-    """'Red Qubling' is a normal enemy that has a chance to grow and increase its damage."""
+    """'Red Qubling' is a normal enemy that grows stronger by each turn."""
 
     def __init__(self) -> None:
         """Initialize the 'Red Qubling' enemy."""
+        self.turn_count = 0
+        self.base_damage = 4
+        self.growth_per_turn = 3
         super().__init__(
             "Red Qubling",
             [
-                NormalAttack(4),
-                SuperpositionAttack([7, 1], [0.707, 0.707]),
-                
+                NormalAttack(self.base_damage),
             ],
         )
 
@@ -71,3 +72,12 @@ class RedQublingEnemy(Enemy):
     @override
     def copy(self) -> Enemy:
         return RedQublingEnemy()
+
+    @override
+    def choose_next_attack(self, attack_index: int = -1) -> NormalAttack:
+        """Increase the attack damage each turn."""
+        self.turn_count += 1
+        current_damage = int(self.base_damage + (self.turn_count * self.growth_per_turn))
+        self.possible_attacks[0] = NormalAttack(current_damage)
+        self.intended_attack = self.possible_attacks[0]
+        return self.intended_attack

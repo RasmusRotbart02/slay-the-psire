@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, override
 
 from src.game.enemies.attacks.normal_attack import NormalAttack
 from src.game.enemies.attacks.superposition_attack import SuperpositionAttack
+from src.game.enemies.attacks.fidelity_attack import FidelityAttack
 from src.game.enemies.enemy import Enemy
 
 if TYPE_CHECKING:
