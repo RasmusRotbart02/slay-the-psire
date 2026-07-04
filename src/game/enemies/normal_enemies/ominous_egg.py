@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 
 
 EGG_STAGE0_TEXT = r"""
-      
+
     ,'"`.
    /     \
   :       :
@@ -26,7 +26,7 @@ EGG_STAGE0_TEXT = r"""
 """.rstrip("\n")   # Credit: https://asciiart.website/art/4712
 
 EGG_STAGE1_TEXT = r"""
-      
+
     ,'"`.
    /╲/   \
   :  ╲__  :
@@ -74,7 +74,7 @@ class OminousEggEnemy(Enemy):
     @override
     def get_rendered_size(self) -> tuple[int, int]:
         if self.turn_count < 3:
-            return 10, 6
+            return 10, 5
         return 16, 5
 
     @override

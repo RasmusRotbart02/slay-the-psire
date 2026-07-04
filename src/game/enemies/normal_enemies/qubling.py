@@ -18,14 +18,12 @@ if TYPE_CHECKING:
 MAX_GROW_TURNS = 3
 
 GREEN_QUBLING_TEXT = r"""
-
       \__/       
       (@@)       
      //||\\     
 """.strip("\n")  # Credit: https://www.asciiart.eu/animals/insects/other
 
 RED_QUBLING_TEXT = r"""
-
      <|__|>       
       [oo]       
      //||\\ 
@@ -52,7 +50,7 @@ class GreenQublingEnemy(Enemy):
 
     @override
     def get_rendered_size(self) -> tuple[int, int]:
-        return 8, 4
+        return 8, 3
 
     @override
     def copy(self) -> Enemy:
@@ -81,7 +79,7 @@ class RedQublingEnemy(Enemy):
 
     @override
     def get_rendered_size(self) -> tuple[int, int]:
-        return 8, 4
+        return 8, 3
 
     @override
     def copy(self) -> Enemy:

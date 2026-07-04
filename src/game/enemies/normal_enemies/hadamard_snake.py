@@ -15,13 +15,12 @@ if TYPE_CHECKING:
     from src.rendering import Renderer
 
 
-H_SNAKE_TEXT = r"""  
+H_SNAKE_TEXT = r"""
 {HH}
 \__/
 |^|      /\
 | |_____/ /
 \________/
-
 """.strip("\n")  # Credit: https://ascii.co.uk/art/snake (Peter Bier)
 
 
