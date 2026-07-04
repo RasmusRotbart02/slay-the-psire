@@ -45,4 +45,10 @@ class Deck:
         Returns:
             list[Card]: The drawn cards.
         """
-        return [self.cards.pop() for _ in range(count)]
+        if count <= 0:
+            return []
+
+        drawn_cards: list[Card] = []
+        for _ in range(min(count, len(self.cards))):
+            drawn_cards.append(self.cards.pop())
+        return drawn_cards
