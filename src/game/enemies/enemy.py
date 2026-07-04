@@ -76,6 +76,14 @@ class Enemy(ABC):
         assert self.intended_attack is not None, "No attack chosen"
         self.intended_attack.use(self, game_data)
 
+    def update_entanglement_state(self, game_data: GameData) -> None:
+        """Update any entanglement-related state for this enemy.
+
+        Default implementation does nothing; subclasses can override this when
+        they need to react to changes in the shared quantum state.
+        """
+        return None
+
     @abstractmethod
     def copy(self) -> Enemy:
         """Create a copy of the enemy.

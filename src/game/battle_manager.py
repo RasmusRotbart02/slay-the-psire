@@ -65,7 +65,8 @@ class BattleManager:
         self.log_action(f"{self.game_data.player_character.name} uses {card.name}")
         self.game_data.player_character.current_hand.remove(card)
         self.game_data.player_character.current_energy -= card.cost
-        card.use(targets, self.game_data)
+        card.use(targets, self.game_data)        
+        self.refresh_enemy_entanglement_states()
 
     def kill_enemy(self, enemy: Enemy) -> None:
         """Kill the given enemy.
@@ -75,6 +76,14 @@ class BattleManager:
         """
         self.log_action(f"{enemy.name} was defeated!")
         self.enemies.remove(enemy)
+        self.refresh_enemy_entanglement_states()
+
+    def refresh_enemy_entanglement_states(self) -> None:
+        """Refresh entanglement state for all remaining enemies."""
+        for enemy in list(self.enemies):
+            enemy.update_entanglement_state(self.game_data)
+            if hasattr(enemy, "_select_attack_for_current_state"):
+                enemy._select_attack_for_current_state()
 
     def start_turn(self) -> None:
         """Start a new turn."""
