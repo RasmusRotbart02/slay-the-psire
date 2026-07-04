@@ -36,7 +36,7 @@ class SuperpositionAttack(Attack):
             f"{_amplitude_to_string(amplitude)}│{damage}❭"
             for (damage, amplitude) in zip(self.damages, self.amplitudes, strict=False)
         ])
-        renderer.draw_text(x, y, f"⚔ ({damage_text})", text_align=TextAlign.right)
+        renderer.draw_text(x, y, f"⚔ ({damage_text})", text_align=TextAlign.center)
 
     @override
     def use(self, user: Enemy, game_data: GameData) -> None:

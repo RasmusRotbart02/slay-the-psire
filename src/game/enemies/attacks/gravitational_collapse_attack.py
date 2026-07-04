@@ -38,7 +38,7 @@ class GravitationalCollapseAttack(Attack):
     def render(self, x: int, y: int, renderer: Renderer) -> None:
         # We need a dynamic presentation of the current state vector based on the game context if available.
         # For display simplicity in the intent phase, we calculate a standard visual representation:
-        renderer.draw_text(x, y, f"🕳 │ψ(t)❭ ➔ │{self.high_dmg}❭", text_align=TextAlign.right)
+        renderer.draw_text(x, y, f"🕳 │ψ(t)❭ ➔ │{self.high_dmg}❭", text_align=TextAlign.center)
 
     @override
     def use(self, user: Enemy, game_data: GameData) -> None:

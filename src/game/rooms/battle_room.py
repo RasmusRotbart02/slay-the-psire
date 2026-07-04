@@ -174,31 +174,35 @@ def _render_enemies(game_data: GameData, renderer: Renderer) -> int:
     assert isinstance(room, BattleRoom), f"Expected BattleRoom, got {type(room)}"
     assert game_data.battle_manager.quantum_state is not None, "Quantum state is None"
     enemies = game_data.battle_manager.enemies
-    y_start = 8
+    y_start = 7
     max_height = max(x.get_rendered_size()[1] for x in enemies) if enemies else 0
-    current_x = 40
+    current_x = 35 # previously 40
 
     for i, enemy in enumerate(enemies):
         size = enemy.get_rendered_size()
         title_text = f"[{i + 1}] - {enemy.name}"
         max_width = max(size[0], len(title_text))
-        enemy.render(
-            current_x + max_width // 2 - size[0] // 2,
-            y_start + 2 + max_height - size[1],
-            renderer,
-        )
+        # Title
         renderer.draw_text(
             current_x + max_width // 2,
             y_start,
             title_text,
             text_align=TextAlign.center,
         )
+        # Intended Attack
         assert enemy.intended_attack is not None, "Enemy has no intended attack"
-        enemy.intended_attack.render(current_x + max_width + 2, y_start + 1, renderer)
-        current_x += max_width + 3
+        enemy.intended_attack.render(current_x + max_width // 2, y_start + 1, renderer) # x = current_x+max_width+2
+        # Enemy
+        enemy.render(
+            current_x + max_width // 2 - size[0] // 2,
+            y_start + 3 + max_height - size[1],
+            renderer,
+        )
+        current_x += max_width + 5 # previously 3
+
     center_x = (current_x - 3 + 40) // 2
     bottom_y = y_start + max_height + 3
-    game_data.battle_manager.quantum_state.render(center_x, bottom_y, renderer)
+    game_data.battle_manager.quantum_state.render(center_x, bottom_y + 1, renderer)
     return y_start + max_height + 4
 
 

@@ -19,7 +19,7 @@ class ZFlipAttack(Attack):
 
     @override
     def render(self, x: int, y: int, renderer: Renderer) -> None:
-        renderer.draw_text(x, y, "꩜ Z-Flip", text_align=TextAlign.right)
+        renderer.draw_text(x, y, "꩜ Z-Flip", text_align=TextAlign.center)
 
     @override
     def use(self, user: Enemy, game_data: GameData) -> None:
