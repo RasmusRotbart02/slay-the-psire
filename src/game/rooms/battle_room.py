@@ -245,7 +245,7 @@ def _render_player(game_data: GameData, renderer: Renderer) -> int:
         int: The y-coordinate of the line below the player's information.
     """
     player = game_data.player_character
-    y_start = 8
+    y_start = 7
 
     # Character
     player_name = f"[{player.name}]"
@@ -275,6 +275,16 @@ def _render_player(game_data: GameData, renderer: Renderer) -> int:
     renderer.draw_text(
         4 + len(hp_bar),
         y_start + 5 + character_size[1],
-        f"({player.current_block})",
+        f"(⛨:{player.current_block})",
     )
-    return y_start + 6 + character_size[1]
+    
+    # Fidelity
+    fidelity_percent = int(player.fidelity * 100)
+    fidelity_text = f"Fidelity: {fidelity_percent}%"
+    renderer.draw_text(
+        5 + max_size // 2,
+        y_start + 7 + character_size[1],
+        fidelity_text,
+        text_align=TextAlign.center,
+    )
+    return y_start + 7 + character_size[1]

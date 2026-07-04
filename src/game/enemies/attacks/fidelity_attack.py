@@ -21,12 +21,12 @@ class FidelityAttack(Attack):
 
     @override
     def render(self, x: int, y: int, renderer: Renderer) -> None:
-        renderer.draw_text(x, y, f"꩜ Reduce Fidelity │{self.amount}❭", text_align=TextAlign.right)
+        renderer.draw_text(x, y, f"꩜ Fidelity │{self.amount}❭", text_align=TextAlign.right)
 
     @override
     def use(self, user: Enemy, game_data: GameData) -> None:
         current_fidelity = game_data.player_character.fidelity
         game_data.player_character.fidelity = max(current_fidelity - self.amount, 0.0)
-        game_data.battle_manager.log_action(f"{user.name} reduces fidelity by {self.amount*100}%")
+        game_data.battle_manager.log_action(f"{user.name} reduces fidelity by {int(self.amount*100)}%")
         
         
