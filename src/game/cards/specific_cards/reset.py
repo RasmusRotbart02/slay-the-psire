@@ -24,7 +24,7 @@ class ResetCard(Card):
 
     @override
     def get_num_targets(self) -> int:
-        return 1
+        return 0
 
     @override
     def copy(self) -> Card:
