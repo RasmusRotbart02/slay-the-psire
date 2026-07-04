@@ -26,7 +26,8 @@ class FidelityAttack(Attack):
     @override
     def use(self, user: Enemy, game_data: GameData) -> None:
         current_fidelity = game_data.player_character.fidelity
-        game_data.player_character.fidelity = max(current_fidelity - self.amount, 0.0)
+        fidelity_per_turn = game_data.player_character.fidelity_per_turn
+        game_data.player_character.fidelity = max(current_fidelity - (self.amount + fidelity_per_turn), 0.0)
         game_data.battle_manager.log_action(f"{user.name} reduces fidelity by {int(self.amount*100)}%")
         
         
