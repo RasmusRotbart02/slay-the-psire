@@ -44,6 +44,10 @@ class BattleManager:
         """
         self.enemies = [enemy.copy() for enemy in battle_room.enemies]
         self.quantum_state = QuantumState(len(self.enemies))
+        # Initialize enemies in random state if they have the according attribute
+        for i, enemy in enumerate(self.enemies):
+            if hasattr(enemy, 'initial_state'):
+                self.quantum_state.apply_gate_sequence(i, enemy.initial_state)
         self.battle_log.clear()
         self.log_action("Battle starts!")
         self.game_data.player_character.start_battle()

@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, override
+import random
 
 from src.game.enemies.attacks.normal_attack import NormalAttack
 from src.game.enemies.attacks.superposition_attack import SuperpositionAttack
 from src.game.enemies.attacks.fidelity_attack import FidelityAttack
+from src.quantum.gates import InitialState
 
 from src.game.enemies.enemy import Enemy
 from src.rendering import Color
@@ -35,7 +37,13 @@ class GreenQublingEnemy(Enemy):
     """'Green Qubling' that has a chance to reduce the players fidelity."""
 
     def __init__(self) -> None:
-        """Initialize the 'X-Spider' enemy."""
+        """Initialize the 'Green Qubling' enemy."""
+        self.initial_state = random.choice([
+            InitialState.ZERO,
+            InitialState.PLUS,
+            InitialState.MINUS,
+        ])
+        
         super().__init__(
             "Green Qubling",
             [
@@ -63,6 +71,12 @@ class RedQublingEnemy(Enemy):
 
     def __init__(self) -> None:
         """Initialize the 'Red Qubling' enemy."""
+        self.initial_state = random.choice([
+            InitialState.ZERO,
+            InitialState.ONE,
+            InitialState.MINUS,
+        ])
+
         self.turn_count = 0
         self.base_damage = 2
         self.growth_per_turn = 2

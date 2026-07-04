@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, override
+import random
 
 from src.game.enemies.attacks.normal_attack import NormalAttack
 from src.game.enemies.attacks.superposition_attack import SuperpositionAttack
 from src.game.enemies.attacks.fidelity_attack import FidelityAttack
 from src.game.enemies.enemy import Enemy
+from src.quantum.gates import InitialState
 
 if TYPE_CHECKING:
     from src.rendering import Renderer
@@ -53,6 +55,11 @@ class OminousEggEnemy(Enemy):
 
     def __init__(self) -> None:
         """Initialize the 'Ominous Egg' enemy."""
+        self.initial_state = random.choice([
+            InitialState.ZERO,
+            InitialState.PLUS,
+        ])
+
         self.turn_count = 0
         super().__init__(
             "Ominous Egg",

@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, override
+import random
 
 from src.game.enemies.attacks.normal_attack import NormalAttack
 from src.game.enemies.attacks.z_flip_attack import ZFlipAttack
 from src.game.enemies.enemy import Enemy
+from src.quantum.gates import InitialState
 
 if TYPE_CHECKING:
     from src.rendering import Renderer
@@ -25,6 +27,11 @@ class ZSpiderEnemy(Enemy):
 
     def __init__(self) -> None:
         """Initialize the 'Z-Spider' enemy."""
+        self.initial_state = random.choice([
+            InitialState.ZERO,
+            InitialState.PLUS,
+            InitialState.MINUS,
+        ])
         super().__init__(
             "Z-Spider",
             [

@@ -10,7 +10,8 @@ from src.rendering import TextAlign
 from src.quantum.gates import (
     SingleQubitGate, SINGLE_QUBIT_MATRIX,
     I, X, PROJECTOR_0, PROJECTOR_1,
-    rx, ry, rz
+    rx, ry, rz,
+    InitialState, INITIAL_STATE_GATES
 )
 
 if TYPE_CHECKING:
@@ -77,6 +78,16 @@ class QuantumState:
         """Resets the state vector to 0 state."""
         self.state = np.zeros(2**self.size, dtype=complex)
         self.state[0] = 1.0
+
+    def apply_gate_sequence(self, qubit: int, state: InitialState) -> None:
+        """ Applies a sequence of gates to a single qubit. Used by enemies to initialize a state other than |0>.
+
+        Args:
+            qubit (int): qubit index the gates are applied to
+            state (InitialState): sequence of gates to reach desired state (assuming start from |0>)
+        """
+        for gate in INITIAL_STATE_GATES[state]:
+            self.apply_single_qubit_gate(gate, qubit)
 
     def measure(self, target: int) -> bool:
         """Measures one qubit.\n
