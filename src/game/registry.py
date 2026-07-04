@@ -24,6 +24,9 @@ from src.game.cards.specific_cards.x_gate import XGateCard
 from src.game.cards.specific_cards.y_gate import YGateCard
 from src.game.cards.specific_cards.z_gate import ZGateCard
 from src.game.cards.specific_cards.reset import ResetCard
+from src.game.cards.specific_cards.energize import EnergizeCard
+from src.game.cards.specific_cards.blur import BlurCard
+from src.game.cards.specific_cards.reboot import RebootCard
 
 from src.game.enemies.bosses.boss import Boss
 from src.game.enemies.bosses.boss_1 import EntropyEngineBoss
@@ -48,13 +51,18 @@ if TYPE_CHECKING:
     from src.game.rooms.room import Room
 
 ALL_CARDS = [
+    # ── Special Cards ─────────────────────────────────────
     BlochCard(),
-    CXGateCard(),
     MeasureCard(),
+    EnergizeCard(),
+    BlurCard(),
+    ResetCard(),
+    RebootCard(),
+    # ── Gate Cards ────────────────────────────────────────
+    CXGateCard(),
     SXGateCard(),
     HGateCard(),
     ZGateCard(),
-    ResetCard(),
     SGateCard(),
     SdgGateCard(),
     SXdgGateCard(),
@@ -64,6 +72,7 @@ ALL_CARDS = [
     TdgGateCard(),
     XGateCard(),
     YGateCard(),
+    
     # Student-TODO add all added cards here.
 ]
 
@@ -71,35 +80,40 @@ CARDS_BY_NAME = {card.name: card for card in ALL_CARDS}
 
 
 POSSIBLE_CARD_REWARDS = [
-BlochCard(),
-    CXGateCard(),
-    MeasureCard(),
-    SXGateCard(),
-    HGateCard(),
-    ZGateCard(),
-    ResetCard(),
-    SGateCard(),
-    SdgGateCard(),
-    SXdgGateCard(),
-    SYGateCard(),
-    SYdgGateCard(),
-    TGateCard(),
-    TdgGateCard(),
-    XGateCard(),
-    YGateCard(),
+    # ── Special Cards ─────────────────────────────────────
+    EnergizeCard(),
+    RebootCard(),
+    BlochCard(),
+    #BlurCard(),
+    # ResetCard(),
+    # MeasureCard(),
+    # ── Gate Cards ────────────────────────────────────────
+    #CXGateCard(),
+    # SXGateCard(),
+    # HGateCard(),
+    # ZGateCard(),
+    # SGateCard(),
+    # SdgGateCard(),
+    # SXdgGateCard(),
+    # SYGateCard(),
+    # SYdgGateCard(),
+    # TGateCard(),
+    # TdgGateCard(),
+    # XGateCard(),
+    # YGateCard(),
     # Student-TODO add further card rewards here.
 ]
 
 BATTLE_ROOMS = [
-    BattleRoom("ZX Lair", [XSpiderEnemy(), ZSpiderEnemy()]),
-    #BattleRoom("Snake Pit", [HadamardSnakeEnemy()]),
+    # BattleRoom("ZX Lair", [XSpiderEnemy(), ZSpiderEnemy()]),
+    # BattleRoom("Snake Pit", [HadamardSnakeEnemy()]),
     BattleRoom("Mystic Cave", [PauliParasiteEnemy()]),
-    BattleRoom("Overgrown Gardens", [TwistedVinesEnemy(True), TwistedVinesEnemy(False)]),
-    BattleRoom("Dormant Nest", [OminousEggEnemy()]),
+    #BattleRoom("Overgrown Gardens", [TwistedVinesEnemy(True), TwistedVinesEnemy(False)]),
+    # BattleRoom("Dormant Nest", [OminousEggEnemy()]),
     
-    # BattleRoom("Noice Chamber 1", [RedQublingEnemy(), GreenQublingEnemy()]),
-    # BattleRoom("Noice Chamber 2", [GreenQublingEnemy(), GreenQublingEnemy()]),
-    # BattleRoom("Noice Chamber 3", [RedQublingEnemy(), RedQublingEnemy()])
+    #BattleRoom("Noise Chamber 1", [RedQublingEnemy(), GreenQublingEnemy()]),
+    #BattleRoom("Noise Chamber 2", [GreenQublingEnemy(), GreenQublingEnemy()]),
+    # BattleRoom("Noise Chamber 3", [RedQublingEnemy(), RedQublingEnemy()])
     # Student-TODO add further battle rooms here.
 ]
 
