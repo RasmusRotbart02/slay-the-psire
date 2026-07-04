@@ -14,9 +14,23 @@ from src.rendering import Color
 if TYPE_CHECKING:
     from src.rendering import Renderer
 
-QUBLING_TEXT = r"""
 
-""".strip("\n")  # Credit:
+MAX_GROW_TURNS = 3
+
+GREEN_QUBLING_TEXT = r"""
+
+      \__/       
+      (@@)       
+     //||\\     
+""".strip("\n")  # Credit: https://www.asciiart.eu/animals/insects/other
+
+RED_QUBLING_TEXT = r"""
+
+     <|__|>       
+      [oo]       
+     //||\\ 
+""".strip("\n")  # Credit: https://www.asciiart.eu/animals/insects/other (adapted)
+
 
 
 class GreenQublingEnemy(Enemy):
@@ -34,11 +48,11 @@ class GreenQublingEnemy(Enemy):
 
     @override
     def render(self, x: int, y: int, renderer: Renderer) -> None:
-        renderer.draw_figure(x, y, QUBLING_TEXT, color=Color.light_green)
+        renderer.draw_figure(x, y, GREEN_QUBLING_TEXT, color=Color.light_green)
 
     @override
     def get_rendered_size(self) -> tuple[int, int]:
-        return 10, 5
+        return 8, 4
 
     @override
     def copy(self) -> Enemy:
@@ -52,8 +66,8 @@ class RedQublingEnemy(Enemy):
     def __init__(self) -> None:
         """Initialize the 'Red Qubling' enemy."""
         self.turn_count = 0
-        self.base_damage = 4
-        self.growth_per_turn = 3
+        self.base_damage = 2
+        self.growth_per_turn = 2
         super().__init__(
             "Red Qubling",
             [
@@ -63,11 +77,11 @@ class RedQublingEnemy(Enemy):
 
     @override
     def render(self, x: int, y: int, renderer: Renderer) -> None:
-        renderer.draw_figure(x, y, QUBLING_TEXT, color=Color.light_red)
+        renderer.draw_figure(x, y, RED_QUBLING_TEXT, color=Color.light_red)
 
     @override
     def get_rendered_size(self) -> tuple[int, int]:
-        return 10, 5
+        return 8, 4
 
     @override
     def copy(self) -> Enemy:
@@ -77,7 +91,10 @@ class RedQublingEnemy(Enemy):
     def choose_next_attack(self, attack_index: int = -1) -> NormalAttack:
         """Increase the attack damage each turn."""
         self.turn_count += 1
-        current_damage = int(self.base_damage + (self.turn_count * self.growth_per_turn))
+        dmg_next_turn = int(self.base_damage + ((self.turn_count-1) * self.growth_per_turn))
+        max_dmg = int(self.base_damage + (MAX_GROW_TURNS * self.growth_per_turn))
+        current_damage = min(dmg_next_turn, max_dmg)
+
         self.possible_attacks[0] = NormalAttack(current_damage)
         self.intended_attack = self.possible_attacks[0]
         return self.intended_attack
