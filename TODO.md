@@ -44,7 +44,7 @@ details if necessary):
 2) Implement at least 4 new normal enemies and 3 boss enemies with their own sets of attacks and
 gimmicks.
 - [6/4] enemies
-- [4/3] bosses
+- [3/3] bosses
 3) [X] Implement a statevector simulator to run all the operations required above.
 4) [X] Implement at least one creative “Event Room” where players can make choices that affect their current
 playthrough.
@@ -52,14 +52,14 @@ playthrough.
 difficulty is adequate.
 
 ### Bonus Tasks
-- [+9] Even more cards |||||| Maybe add different base measurements??
+- [X] Even more cards |||||| Maybe add different base measurements??
 - [ ] Even more enemies
 - [ ] Even more bosses
 - [ ] Better graphics (currently, the battle-log looks a bit squished and more colors wouldn't hurt)
 - [ ] Money: Defeating enemies or winning events will earn you money, which can be used in shop Event Rooms to buy cards.
 - [ ] Card Upgrades: Implement upgraded versions of each card with stronger effects and Event Rooms where cards can be upgraded.
 - [ ] Relics: Implement special items that can be obtained that grant passive, permanent effects throughout the run (e.g. gain 1 more maximum energy)
-- [ ] New character classes: On the main menu screen, there is currently only the option to start a run as "The Ironket". Add other characters that have unique starting decks or relics.
+- [X] New character classes: On the main menu screen, there is currently only the option to start a run as "The Ironket". Add other characters that have unique starting decks or relics.
 - [ ] Multi-Act adventure: Rather than having a single boss fight, implement an adventure with 3 consecutive acts players have to defeat in a single run, each with its own set of enemies and bosses getting more and more difficult. Of course, defeating bosses should then also provide extra powerful rewards.
 - [ ] Room Map: Currently, the player is just thrown from one room to the next. Implement a room map that is shown in-between rooms, allowing the player to see the layout of the whole adventure and maybe even providing multiple paths the player can choose between.
 
