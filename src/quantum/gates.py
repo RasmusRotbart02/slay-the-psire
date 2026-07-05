@@ -81,4 +81,20 @@ SINGLE_QUBIT_MATRIX: dict[SingleQubitGate, np.ndarray] = {
     SingleQubitGate.SYdg: SYdg,
 }
 
+# ── Initialize Initial States randomly ──────────────────────────────────────────────────────────
+class InitialState(Enum):
+    ZERO  = auto()  # |0>
+    ONE   = auto()  # |1>
+    PLUS  = auto()  # |+>
+    MINUS = auto()  # |->
+    PLUS_I  = auto()  # |i>  = SX|0>
+    MINUS_I = auto()  # |-i> = SXdg|0>
 
+INITIAL_STATE_GATES: dict[InitialState, list[SingleQubitGate]] = {
+    InitialState.ZERO:    [],
+    InitialState.ONE:     [SingleQubitGate.X],
+    InitialState.PLUS:    [SingleQubitGate.H],
+    InitialState.MINUS:   [SingleQubitGate.X, SingleQubitGate.H],
+    InitialState.PLUS_I:  [SingleQubitGate.SX],
+    InitialState.MINUS_I: [SingleQubitGate.SXdg],
+}

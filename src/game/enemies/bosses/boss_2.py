@@ -49,7 +49,7 @@ class EntanglerBoss(Boss):
 
     @override
     def get_rendered_size(self) -> tuple[int, int]:
-        return 14, 4
+        return 14, 3
 
     @override
     def copy(self) -> Enemy:

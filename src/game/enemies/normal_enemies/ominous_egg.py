@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, override
+import random
 
 from src.game.enemies.attacks.normal_attack import NormalAttack
 from src.game.enemies.attacks.superposition_attack import SuperpositionAttack
+from src.game.enemies.attacks.fidelity_attack import FidelityAttack
 from src.game.enemies.enemy import Enemy
+from src.quantum.gates import InitialState
 
 if TYPE_CHECKING:
     from src.rendering import Renderer
@@ -15,7 +18,7 @@ if TYPE_CHECKING:
 
 
 EGG_STAGE0_TEXT = r"""
-      
+
     ,'"`.
    /     \
   :       :
@@ -25,7 +28,7 @@ EGG_STAGE0_TEXT = r"""
 """.rstrip("\n")   # Credit: https://asciiart.website/art/4712
 
 EGG_STAGE1_TEXT = r"""
-      
+
     ,'"`.
    /╲/   \
   :  ╲__  :
@@ -52,6 +55,11 @@ class OminousEggEnemy(Enemy):
 
     def __init__(self) -> None:
         """Initialize the 'Ominous Egg' enemy."""
+        self.initial_state = random.choice([
+            InitialState.ZERO,
+            InitialState.PLUS,
+        ])
+
         self.turn_count = 0
         super().__init__(
             "Ominous Egg",
@@ -73,7 +81,7 @@ class OminousEggEnemy(Enemy):
     @override
     def get_rendered_size(self) -> tuple[int, int]:
         if self.turn_count < 3:
-            return 10, 6
+            return 10, 5
         return 16, 5
 
     @override

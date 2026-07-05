@@ -41,7 +41,7 @@ class EntangledAttack(Attack):
             state_strings.append(f"{amp_str}│{dmg}, {status}❭")
 
         render_text = " + ".join(state_strings)
-        renderer.draw_text(x, y, f"⚛ ({render_text})", text_align=TextAlign.right)
+        renderer.draw_text(x, y, f"⚛ ({render_text})", text_align=TextAlign.center)
 
     @override
     def use(self, user: Enemy, game_data: GameData) -> None:

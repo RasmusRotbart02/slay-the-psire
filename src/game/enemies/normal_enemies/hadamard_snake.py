@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, override
 from src.game.enemies.attacks.normal_attack import NormalAttack
 from src.game.enemies.attacks.superposition_attack import SuperpositionAttack
 from src.game.enemies.attacks.h_blur_attack import HBlurAttack
+from src.game.enemies.attacks.fidelity_attack import FidelityAttack
 from src.game.enemies.enemy import Enemy
 from src.rendering import Color
 
@@ -14,13 +15,12 @@ if TYPE_CHECKING:
     from src.rendering import Renderer
 
 
-H_SNAKE_TEXT = r"""  
+H_SNAKE_TEXT = r"""
 {HH}
 \__/
 |^|      /\
 | |_____/ /
 \________/
-
 """.strip("\n")  # Credit: https://ascii.co.uk/art/snake (Peter Bier)
 
 
@@ -34,6 +34,7 @@ class HadamardSnakeEnemy(Enemy):
             [
                 SuperpositionAttack([10, 2], [0.707, 0.707]),
                 HBlurAttack(),
+                FidelityAttack(0.3)
             ],
         )
 
