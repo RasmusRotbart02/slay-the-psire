@@ -44,7 +44,7 @@ details if necessary):
 2) Implement at least 4 new normal enemies and 3 boss enemies with their own sets of attacks and
 gimmicks.
 - [4/4] enemies
-- [4/3] bosses
+- [3/3] bosses
 3) [X] Implement a statevector simulator to run all the operations required above.
 4) [X] Implement at least one creative “Event Room” where players can make choices that affect their current
 playthrough.

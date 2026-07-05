@@ -73,16 +73,31 @@ class StartScene(scenes.Scene):
         renderer.draw_text(
             5,
             9,
-            "[2] How to Play",
+            "[2] Start Game as The Observer",
         )
         renderer.draw_text(
             5,
             10,
-            "[3] Credits",
+            "[3] Start Game as The Phase Walker",
         )
         renderer.draw_text(
             5,
             11,
+            "[4] How to Play",
+        )
+        renderer.draw_text(
+            5,
+            12,
+            "[5] Credits",
+        )
+        renderer.draw_text(
+            5,
+            13,
+            "[6] Start Game as The Observer",
+        )
+        renderer.draw_text(
+            5,
+            14,
             "[X] Exit",
         )
         renderer.set_prompt(
@@ -104,9 +119,15 @@ class StartScene(scenes.Scene):
         if selection == "1":
             game_manager.change_scene("greetings")
         elif selection == "2":
-            game_manager.change_scene("how_to")
+            game_manager.change_scene("observer")
         elif selection == "3":
+            game_manager.change_scene("phase")
+        elif selection == "4":
+            game_manager.change_scene("how_to")
+        elif selection == "5":
             game_manager.change_scene("credits")
+        elif selection == "6":
+            game_manager.change_scene("observer")
         elif selection == "x":
             game_manager.exit()
         else:

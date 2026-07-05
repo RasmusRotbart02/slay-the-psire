@@ -13,6 +13,8 @@ from src.scenes import (
     room_scene,
     start_scene,
     victory_scene,
+    observer_scene,
+    phase_scene,
 )
 
 SCENES = {
@@ -24,5 +26,7 @@ SCENES = {
     "card_reward": card_reward_scene.CardRewardScene(),
     "game_over": game_over_scene.GameOverScene(),
     "victory": victory_scene.VictoryScene(),
+    "observer": observer_scene.ObserverGreetingsScene(),
+    "phase": phase_scene.PhaseWalkerGreetingsScene(),
 }
 """A dictionary of scenes, mapping their names to their singleton-style objects."""

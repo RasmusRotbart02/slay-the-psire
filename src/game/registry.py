@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 from src.game.cards.specific_cards.bloch import BlochCard
 from src.game.cards.specific_cards.cx_gate import CXGateCard
 from src.game.cards.specific_cards.measure import MeasureCard
+from src.game.cards.specific_cards.measurex import MeasureXCard
+from src.game.cards.specific_cards.measurey import MeasureYCard
 from src.game.cards.specific_cards.s_gate import SGateCard
 from src.game.cards.specific_cards.sdg_gate import SdgGateCard
 from src.game.cards.specific_cards.sx_gate import SXGateCard
@@ -62,6 +64,8 @@ ALL_CARDS = [
     TdgGateCard(),
     XGateCard(),
     YGateCard(),
+    MeasureXCard(),
+    MeasureYCard(),
     # Student-TODO add all added cards here.
 ]
 
