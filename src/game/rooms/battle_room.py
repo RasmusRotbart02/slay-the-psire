@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 HP_FULL = "█"
 HP_EMPTY = "░"
 HP_BAR_SIZE = 17
-BATTLE_LOG_WIDTH = 15
+BATTLE_LOG_WIDTH = 30 # originally 15 new: 24
 
 
 class BattleRoom(Room):
