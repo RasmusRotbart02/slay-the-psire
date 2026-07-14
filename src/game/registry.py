@@ -24,6 +24,9 @@ from src.game.cards.specific_cards.x_gate import XGateCard
 from src.game.cards.specific_cards.y_gate import YGateCard
 from src.game.cards.specific_cards.z_gate import ZGateCard
 from src.game.cards.specific_cards.reset import ResetCard
+from src.game.cards.specific_cards.blur import BlurCard
+from src.game.cards.specific_cards.energize import EnergizeCard
+from src.game.cards.specific_cards.reboot import RebootCard
 
 from src.game.enemies.bosses.boss import Boss
 from src.game.enemies.bosses.boss_1 import EntropyEngineBoss
@@ -36,6 +39,7 @@ from src.game.enemies.normal_enemies.pauli_parasite import PauliParasiteEnemy
 from src.game.enemies.normal_enemies.hadamard_snake import HadamardSnakeEnemy
 from src.game.enemies.normal_enemies.twisted_vines import TwistedVinesEnemy
 from src.game.enemies.normal_enemies.ominous_egg import OminousEggEnemy
+from src.game.enemies.normal_enemies.qubling import RedQublingEnemy, GreenQublingEnemy
 from src.game.events.beamsplitt import BeamSplitterEvent
 from src.game.events.heal_event import HealEvent
 from src.game.rooms.battle_room import BattleRoom
@@ -46,13 +50,19 @@ if TYPE_CHECKING:
     from src.game.rooms.room import Room
 
 ALL_CARDS = [
+    # Special Cards
     BlochCard(),
-    CXGateCard(),
+    BlurCard(),
+    EnergizeCard(),
+    RebootCard(),
+    ResetCard(),
     MeasureCard(),
+
+    # Gate Cards
+    CXGateCard(),
     SXGateCard(),
     HGateCard(),
     ZGateCard(),
-    ResetCard(),
     SGateCard(),
     SdgGateCard(),
     SXdgGateCard(),
@@ -69,13 +79,19 @@ CARDS_BY_NAME = {card.name: card for card in ALL_CARDS}
 
 
 POSSIBLE_CARD_REWARDS = [
-BlochCard(),
-    CXGateCard(),
+    # Special Cards
+    BlochCard(),
+    BlurCard(),
+    EnergizeCard(),
+    RebootCard(),
+    ResetCard(),
     MeasureCard(),
+
+    # Gate Cards
+    CXGateCard(),
     SXGateCard(),
     HGateCard(),
     ZGateCard(),
-    ResetCard(),
     SGateCard(),
     SdgGateCard(),
     SXdgGateCard(),
@@ -90,10 +106,14 @@ BlochCard(),
 
 BATTLE_ROOMS = [
     BattleRoom("ZX Lair", [XSpiderEnemy(), ZSpiderEnemy()]),
-    #BattleRoom("Snake Pit", [HadamardSnakeEnemy()]),
+    BattleRoom("Snake Pit", [HadamardSnakeEnemy()]),
     BattleRoom("Mystic Cave", [PauliParasiteEnemy()]),
     BattleRoom("Overgrown Gardens", [TwistedVinesEnemy(True), TwistedVinesEnemy(False)]),
     BattleRoom("Dormant Nest", [OminousEggEnemy()]),
+    
+    BattleRoom("Noisy Chamber 1", [RedQublingEnemy(), GreenQublingEnemy()]),
+    BattleRoom("Noisy Chamber 2", [RedQublingEnemy(), RedQublingEnemy()]),
+    BattleRoom("Noisy Chamber 3", [GreenQublingEnemy(), GreenQublingEnemy()])
     # Student-TODO add further battle rooms here.
 ]
 
