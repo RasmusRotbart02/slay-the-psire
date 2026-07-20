@@ -21,7 +21,6 @@ class BlurCard(Card):
     @override
     def use(self, targets: list[Enemy], game_data: GameData) -> None:
         game_data.player_character.current_block += 3
-        # Verwende die zentrale draw-Logik des Spielers (inkl. Nachmischen)
         game_data.player_character.draw_cards(1)
 
     @override

@@ -24,20 +24,12 @@ class RebootCard(Card):
         player = game_data.player_character
         discard_count = min(3, len(player.current_hand))
 
-        if discard_count == 0:
-            return
+        if discard_count > 0:
+            removed_cards = random.sample(player.current_hand, discard_count)
+            player.current_hand = [card for card in player.current_hand if card not in removed_cards]
+            player.current_discard_pile.extend(removed_cards)
 
-        if len(player.current_deck.cards) < discard_count:
-            return
-        
-        removed_cards = random.sample(player.current_hand, discard_count)
-        player.current_hand = [card for card in player.current_hand if card not in removed_cards]
-        player.current_discard_pile.extend(removed_cards)
-
-        drawn_cards = player.current_deck.draw(3)
-        if drawn_cards:
-            player.current_hand.extend(drawn_cards)
-
+        player.draw_cards(3)
     @override
     def get_num_targets(self) -> int:
         return 0
