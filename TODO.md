@@ -66,7 +66,7 @@ difficulty is adequate.
 
 ### Remaining ToDo's:
 - [ ]   Leo / Erasmus: Balancing - Decide which cards to include and what damage monsters deal, also configure starting decks
-- [ ]   Leo / Erasmus: Bug, when deck is depleted, the players hand is not filled up (discard pile not cycled back to deck)
+- [X]   Leo / Erasmus: Bug, when deck is depleted, the players hand is not filled up (discard pile not cycled back to deck)
 
 - [ ]   Leo: Fix Display of Quantum state (Display exceeds window size -> multiple lines)
 - [ ]   Leo: Fix Display of "Measure X" and Z cards -> description clips bounds of cards

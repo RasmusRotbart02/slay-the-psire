@@ -67,6 +67,7 @@ class BattleManager:
             targets (list[Enemy]): The targets to use the card on.
         """
         self.log_action(f"{self.game_data.player_character.name} uses {card.name}")
+        self.game_data.player_character.current_discard_pile.append(card)
         self.game_data.player_character.current_hand.remove(card)
         self.game_data.player_character.current_energy -= card.cost
         card.use(targets, self.game_data)        
