@@ -53,7 +53,7 @@ difficulty is adequate.
 
 ### Bonus Tasks
 - [X] Even more cards |||||| Maybe add different base measurements??
-- [ ] Even more enemies
+- [X] Even more enemies
 - [ ] Even more bosses
 - [ ] Better graphics (currently, the battle-log looks a bit squished and more colors wouldn't hurt)
 - [ ] Money: Defeating enemies or winning events will earn you money, which can be used in shop Event Rooms to buy cards.
@@ -64,5 +64,14 @@ difficulty is adequate.
 - [ ] Room Map: Currently, the player is just thrown from one room to the next. Implement a room map that is shown in-between rooms, allowing the player to see the layout of the whole adventure and maybe even providing multiple paths the player can choose between.
 
 
-### Issues / To Discuss:
-- [ ]   Bug: When deck is depleted, the players hand is not filled up (discard pile not cycled back to deck)
+### Remaining ToDo's:
+- [ ]   Leo / Erasmus: Balancing - Decide which cards to include and what damage monsters deal, also configure starting decks
+- [ ]   Leo / Erasmus: Bug, when deck is depleted, the players hand is not filled up (discard pile not cycled back to deck)
+
+- [ ]   Leo: Fix Display of Quantum state (Display exceeds window size -> multiple lines)
+- [ ]   Erasmus: Fix Twised Vines Enemy entanglement
+- [ ]   Erasmus: Fix issue when player dies and starts new run, HP are negative
+- [ ]   Erasmus: Finish Battle Log upgrades
+
+Optional: 
+- [ ]   Add stats to death / victory screen 
