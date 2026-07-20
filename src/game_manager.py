@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from src.game.game_data import GameData
 from src.game.players.ironket_character import IronketCharacter
+from src.game.players.player_character import PlayerCharacter
 from src.game.rooms.battle_room import BattleRoom
 from src.rendering import Renderer
 from src.scenes import scenes
@@ -78,3 +79,7 @@ class GameManager:
         if isinstance(next_room, BattleRoom):
             self.game_data.battle_manager.start_battle(next_room)
         self.change_scene("room")
+
+
+    def reset_game(self, player_character: PlayerCharacter) -> None:
+        self.game_data = GameData(player_character)

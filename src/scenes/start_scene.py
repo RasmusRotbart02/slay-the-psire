@@ -6,6 +6,9 @@ from typing import TYPE_CHECKING, override
 
 import src.scenes.scene as scenes
 from src.rendering import BoxStyle, Color, TextAlign
+from src.game.players.ironket_character import IronketCharacter
+from src.game.players.observer_character import ObserverCharacter  
+from src.game.players.phasewalker_character import PhaseWalkerCharacter  
 
 if TYPE_CHECKING:
     import src.game_manager as manager
@@ -92,11 +95,6 @@ class StartScene(scenes.Scene):
         )
         renderer.draw_text(
             5,
-            13,
-            "[6] Start Game as The Observer",
-        )
-        renderer.draw_text(
-            5,
             14,
             "[X] Exit",
         )
@@ -117,10 +115,13 @@ class StartScene(scenes.Scene):
     def update(self, game_manager: manager.GameManager) -> None:
         selection = input().lower()
         if selection == "1":
+            game_manager.reset_game(IronketCharacter())
             game_manager.change_scene("greetings")
         elif selection == "2":
+            game_manager.reset_game(ObserverCharacter())
             game_manager.change_scene("observer")
         elif selection == "3":
+            game_manager.reset_game(PhaseWalkerCharacter())
             game_manager.change_scene("phase")
         elif selection == "4":
             game_manager.change_scene("how_to")

@@ -69,8 +69,9 @@ difficulty is adequate.
 - [ ]   Leo / Erasmus: Bug, when deck is depleted, the players hand is not filled up (discard pile not cycled back to deck)
 
 - [ ]   Leo: Fix Display of Quantum state (Display exceeds window size -> multiple lines)
+- [ ]   Leo: Fix Display of "Measure X" and Z cards -> description clips bounds of cards
 - [ ]   Erasmus: Fix Twised Vines Enemy entanglement
-- [ ]   Erasmus: Fix issue when player dies and starts new run, HP are negative
+- [X]   Erasmus: Fix issue when player dies and starts new run, HP are negative
 - [ ]   Erasmus: Finish Battle Log upgrades
 
 Optional: 
