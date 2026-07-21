@@ -70,9 +70,9 @@ difficulty is adequate.
 
 - [ ]   Leo: Fix Display of Quantum state (Display exceeds window size -> multiple lines)
 - [ ]   Leo: Fix Display of "Measure X" and Z cards -> description clips bounds of cards
-- [ ]   Erasmus: Fix Twised Vines Enemy entanglement
+- [X]   Erasmus: Fix Twised Vines Enemy entanglement
 - [X]   Erasmus: Fix issue when player dies and starts new run, HP are negative
-- [ ]   Erasmus: Finish Battle Log upgrades
+- [/]   Erasmus: Finish Battle Log upgrades
 
 Optional: 
 - [ ]   Add stats to death / victory screen 
