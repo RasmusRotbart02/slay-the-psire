@@ -91,6 +91,12 @@ class TwistedVinesEnemy(Enemy):
 
     def _select_attack_for_current_state(self) -> None:
         """Choose the appropriate attack based on the current entanglement state."""
+        
+        # Avoid overriding initial entangle attack after player uses card
+        # -> update_entanglement
+        if self.is_primary and self.turn_count == 1:
+            return
+
         if self.is_primary:
             if self.is_entangled:
                 self.intended_attack = self.possible_attacks[2]
