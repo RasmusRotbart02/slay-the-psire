@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, override
+import textwrap
 
 from src.game.rooms.room import Room
 from src.rendering import BoxStyle, Color, TextAlign
@@ -149,15 +150,25 @@ def _render_battle_log(game_data: GameData, renderer: Renderer) -> None:
     x_start = renderer.width - BATTLE_LOG_WIDTH - 1
     renderer.draw_line(x_start, y_start, x_start, renderer.height - 2, BoxStyle.thick)
     renderer.draw_text(x_start + 1, y_start, "Battle Log")
+    available_text_width = BATTLE_LOG_WIDTH - 2
     num_lines = renderer.height - 1 - y_start
     log_entries = game_data.battle_manager.get_last_log_entries(num_lines)
     current_y = y_start + 1
     for entry in log_entries:
-        current_y = renderer.draw_text_multiline(
-            x_start + 1, current_y, BATTLE_LOG_WIDTH - 2, entry, max_y=renderer.height - 2
-        )
         if current_y >= renderer.height - 1:
             break
+
+        wrapped_lines = textwrap.wrap(
+            entry, 
+            width=available_text_width, 
+            subsequent_indent="  " 
+        )
+        
+        for line in wrapped_lines:
+            if current_y > renderer.height - 1:
+                break
+            renderer.draw_text(x_start + 1, current_y, line)
+            current_y += 1
 
 
 def _render_enemies(game_data: GameData, renderer: Renderer) -> int:
