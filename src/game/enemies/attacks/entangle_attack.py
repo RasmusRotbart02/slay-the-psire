@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, override
 
 from src.game.enemies.attacks.attack import Attack
-from src.rendering import TextAlign
+from src.rendering import TextAlign, Color
 from src.quantum.gates import SingleQubitGate
 
 if TYPE_CHECKING:
@@ -45,4 +45,4 @@ class EntangleAttack(Attack):
             control_idx,
             target_idx
         )
-        game_data.battle_manager.log_action(f"{user.name} entangles with {target.name}.")
+        game_data.battle_manager.log_action(f"{user.name} entangles with {target.name}.", color=Color.light_magenta)

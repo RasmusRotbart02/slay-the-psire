@@ -6,7 +6,7 @@ import random
 from typing import TYPE_CHECKING, override
 
 from src.game.enemies.attacks.attack import Attack
-from src.rendering import TextAlign
+from src.rendering import TextAlign, Color
 
 if TYPE_CHECKING:
     from src.game.enemies.enemy import Enemy
@@ -46,6 +46,7 @@ class EntropyAttack(Attack):
             total_damage = max(1, total_damage + variance)
 
         game_data.battle_manager.log_action(
-            f"{user.name} vents thermal noise (Entropy S={current_entropy})! Dealing {total_damage} damage."
+            f"{user.name} vents thermal noise (Entropy S={current_entropy})! Dealing {total_damage} damage.",
+            color=Color.light_red
         )
         game_data.player_character.take_damage(total_damage)

@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, override
 
 from src.game.enemies.attacks.attack import Attack
-from src.rendering import TextAlign
+from src.rendering import TextAlign, Color
 from src.quantum.gates import SingleQubitGate
 
 if TYPE_CHECKING:
@@ -29,4 +29,4 @@ class HBlurAttack(Attack):
             SingleQubitGate.H,
             target_idx
         )
-        game_data.battle_manager.log_action(f"{user.name} performs an H-Blur.")
+        game_data.battle_manager.log_action(f"{user.name} performs an H-Blur.", color=Color.light_magenta)

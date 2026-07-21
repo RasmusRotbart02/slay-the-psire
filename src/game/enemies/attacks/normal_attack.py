@@ -5,12 +5,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, override
 
 from src.game.enemies.attacks.attack import Attack
-from src.rendering import TextAlign
+from src.rendering import TextAlign, Color
 
 if TYPE_CHECKING:
     from src.game.enemies.enemy import Enemy
     from src.game.game_data import GameData
     from src.rendering import Renderer
+
 
 
 class NormalAttack(Attack):
@@ -32,5 +33,5 @@ class NormalAttack(Attack):
 
     @override
     def use(self, user: Enemy, game_data: GameData) -> None:
-        game_data.battle_manager.log_action(f"{user.name} attacks for {self.damage}")
+        game_data.battle_manager.log_action(f"{user.name} attacks for {self.damage}", Color.light_red)
         game_data.player_character.take_damage(self.damage)

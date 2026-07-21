@@ -7,7 +7,7 @@ import random
 from typing import TYPE_CHECKING, override
 
 from src.game.enemies.attacks.attack import Attack
-from src.rendering import TextAlign
+from src.rendering import TextAlign, Color
 
 if TYPE_CHECKING:
     from src.game.enemies.enemy import Enemy
@@ -63,5 +63,5 @@ class GravitationalCollapseAttack(Attack):
             weights=[current_low_prob, current_high_prob]
         )[0]
 
-        game_data.battle_manager.log_action(f"{user.name} crushes the timeline for {chosen_damage} damage!")
+        game_data.battle_manager.log_action(f"{user.name} crushes the timeline for {chosen_damage} damage!", color=Color.light_red)
         game_data.player_character.take_damage(chosen_damage)

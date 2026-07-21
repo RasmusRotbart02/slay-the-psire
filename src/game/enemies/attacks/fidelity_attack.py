@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, override
 
 from src.game.enemies.attacks.attack import Attack
-from src.rendering import TextAlign
+from src.rendering import TextAlign, Color
 
 if TYPE_CHECKING:
     from src.game.enemies.enemy import Enemy
@@ -28,6 +28,6 @@ class FidelityAttack(Attack):
         current_fidelity = game_data.player_character.fidelity
         fidelity_per_turn = game_data.player_character.fidelity_per_turn
         game_data.player_character.fidelity = max(current_fidelity - (self.amount + fidelity_per_turn), 0.0)
-        game_data.battle_manager.log_action(f"{user.name} reduces fidelity by {int(self.amount*100)}%")
+        game_data.battle_manager.log_action(f"{user.name} reduces fidelity by {int(self.amount*100)}%", color=Color.light_yellow)
         
         

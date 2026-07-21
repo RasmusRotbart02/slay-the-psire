@@ -6,12 +6,12 @@ import random
 from typing import TYPE_CHECKING, override
 
 from src.game.enemies.attacks.attack import Attack
-from src.rendering import TextAlign
+from src.rendering import TextAlign, Color
 
 if TYPE_CHECKING:
     from src.game.enemies.enemy import Enemy
     from src.game.game_data import GameData
-    from src.rendering import Renderer
+    from src.rendering import Renderer, Color
 
 
 class SuperpositionAttack(Attack):
@@ -45,7 +45,7 @@ class SuperpositionAttack(Attack):
         probabilities = [p / total_probability for p in probabilities]
         assert total_probability > 0, "Total probability must be greater than zero"
         chosen_damage = random.choices(self.damages, weights=probabilities)[0]
-        game_data.battle_manager.log_action(f"{user.name} attacks for {chosen_damage}")
+        game_data.battle_manager.log_action(f"{user.name} attacks for {chosen_damage}", color=Color.light_red)
         game_data.player_character.take_damage(chosen_damage)
 
 

@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, override
 import random
 
 from src.game.enemies.attacks.attack import Attack
-from src.rendering import TextAlign
+from src.rendering import TextAlign, Color
 from src.quantum.gates import SingleQubitGate
 
 if TYPE_CHECKING:
@@ -30,4 +30,4 @@ class NoiseAttack(Attack):
             random_gate,
             target_idx
         )
-        game_data.battle_manager.log_action(f"{user.name} applied random noise.")
+        game_data.battle_manager.log_action(f"{user.name} applied random noise.", color=Color.light_magenta)

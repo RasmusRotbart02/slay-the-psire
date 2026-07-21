@@ -180,6 +180,7 @@ class Renderer:
         text: str,
         max_y: int | None = None,
         text_align: TextAlign = TextAlign.left,
+        color: Color | None = None
     ) -> int:
         """Draws multiline text at the specified position.
 
@@ -214,7 +215,7 @@ class Renderer:
                 new_line = new_line.rstrip(" ")
                 lines.insert(0, " ".join(words))
                 current_line = new_line
-            self.draw_text(x, y, current_line, text_align=text_align)
+            self.draw_text(x, y, current_line, text_align=text_align, color=color)
             y += 1
             if max_y is not None and y > max_y:
                 break

@@ -5,6 +5,7 @@ import random
 from abc import ABC
 from typing import TYPE_CHECKING
 from src.game.cards.card import Card
+from src.rendering import Color
 from src.quantum.gates import SingleQubitGate
 if TYPE_CHECKING:
     from src.game.game_data import GameData
@@ -29,7 +30,8 @@ class GateCard(Card, ABC):
         if player.fidelity < self.FIDELITY_FAIL_THRESHOLD:
             if random.random() < self.FIDELITY_FAIL_CHANCE:
                 game_data.battle_manager.log_action(
-                    f"Critical Fidelity! {gate.name} fizzled completely!"
+                    f"Critical Fidelity! {gate.name} fizzled completely!",
+                    color=Color.light_yellow
                 )
                 return
 
@@ -41,7 +43,8 @@ class GateCard(Card, ABC):
                 SingleQubitGate.Z,
             ])
             game_data.battle_manager.log_action(
-                f"Low Fidelity! {gate.name} became {wrong_gate.name}!"
+                f"Low Fidelity! {gate.name} became {wrong_gate.name}!",
+                color=Color.light_yellow
             )
             gate = wrong_gate  
 

@@ -5,12 +5,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from src.quantum.quantum_state import QuantumState
-
+from src.rendering import Color
 if TYPE_CHECKING:
     from src.game.cards.card import Card
     from src.game.enemies.enemy import Enemy
     from src.game.game_data import GameData
     from src.game.rooms.battle_room import BattleRoom
+
 
 
 class BattleManager:
@@ -23,7 +24,7 @@ class BattleManager:
     enemies: list[Enemy]
     game_data: GameData
 
-    battle_log: list[str]
+    battle_log: list[tuple[str, Color]]
 
     def __init__(self, game_data: GameData) -> None:
         """Initialize the battle manager.
@@ -66,7 +67,7 @@ class BattleManager:
             card (Card): The card to use.
             targets (list[Enemy]): The targets to use the card on.
         """
-        self.log_action(f"{self.game_data.player_character.name} uses {card.name}")
+        self.log_action(f"{self.game_data.player_character.name} uses {card.name}", color=Color.light_blue)
         self.game_data.player_character.current_discard_pile.append(card)
         self.game_data.player_character.current_hand.remove(card)
         self.game_data.player_character.current_energy -= card.cost
@@ -79,7 +80,7 @@ class BattleManager:
         Args:
             enemy (Enemy): The enemy to kill.
         """
-        self.log_action(f"{enemy.name} was defeated!")
+        self.log_action(f"{enemy.name} was defeated!", color=Color.light_green)
         self.enemies.remove(enemy)
         self.refresh_enemy_entanglement_states()
 
@@ -104,7 +105,7 @@ class BattleManager:
             enemy.use_attack(self.game_data)
         self.start_turn()
 
-    def log_action(self, action: str) -> None:
+    def log_action(self, action: str, color: Color = Color.white) -> None:
         """Add an action to the battle log.
 
         The battle log is displayed in the corresponding block during the battle.
@@ -113,9 +114,9 @@ class BattleManager:
         Args:
             action (str): The action to log.
         """
-        self.battle_log.insert(0, f"- {action}")
+        self.battle_log.insert(0, (f"- {action}", color))
 
-    def get_last_log_entries(self, num: int) -> list[str]:
+    def get_last_log_entries(self, num: int) -> list[tuple[str, Color]]:
         """Get the last `num` log entries.
 
         Args:
