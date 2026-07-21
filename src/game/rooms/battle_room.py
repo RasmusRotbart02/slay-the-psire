@@ -154,7 +154,7 @@ def _render_battle_log(game_data: GameData, renderer: Renderer) -> None:
     current_y = y_start + 1
     for entry in log_entries:
         current_y = renderer.draw_text_multiline(
-            x_start + 1, current_y, BATTLE_LOG_WIDTH, entry, max_y=renderer.height - 2
+            x_start + 1, current_y, BATTLE_LOG_WIDTH - 2, entry, max_y=renderer.height - 2
         )
         if current_y >= renderer.height - 1:
             break
