@@ -72,7 +72,10 @@ class BattleManager:
         self.game_data.player_character.current_hand.remove(card)
         self.game_data.player_character.current_energy -= card.cost
         card.use(targets, self.game_data)        
+
         self.refresh_enemy_entanglement_states()
+        self.game_data.stats.cards_played += 1
+
 
     def kill_enemy(self, enemy: Enemy) -> None:
         """Kill the given enemy.
@@ -83,6 +86,7 @@ class BattleManager:
         self.log_action(f"{enemy.name} was defeated!", color=Color.light_green)
         self.enemies.remove(enemy)
         self.refresh_enemy_entanglement_states()
+        self.game_data.stats.enemies_defeated += 1
 
     def refresh_enemy_entanglement_states(self) -> None:
         """Refresh entanglement state for all remaining enemies."""

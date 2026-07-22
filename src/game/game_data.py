@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
+from dataclasses import dataclass
 
 from src.game import registry
 from src.game.battle_manager import BattleManager
@@ -15,6 +16,12 @@ if TYPE_CHECKING:
     from src.game.rooms.room import Room
 
 BOSS_ROOM = 8
+
+@dataclass
+class RunStatistics:
+    """Track statistics for current run."""
+    cards_played: int = 0
+    enemies_defeated: int = 0
 
 
 class GameData:
@@ -38,6 +45,7 @@ class GameData:
         self.rooms = []
         self.battle_manager = BattleManager(self)
         self.boss = registry.get_random_boss()
+        self.stats = RunStatistics()
 
     def next_room(self) -> Room | None:
         """Move to the next room.

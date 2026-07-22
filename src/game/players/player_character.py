@@ -5,6 +5,8 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING
 import random
+from dataclasses import dataclass
+
 
 MAX_HAND_SIZE = 5
 
@@ -12,6 +14,12 @@ if TYPE_CHECKING:
     from src.game.cards.card import Card
     from src.game.cards.deck import Deck
     from src.rendering import Renderer
+
+
+@dataclass
+class PlayerStatistics:
+    damage_taken: int = 0
+    damage_healed: int = 0
 
 
 class PlayerCharacter(ABC):
@@ -29,8 +37,8 @@ class PlayerCharacter(ABC):
 
     max_energy: int
     current_energy: int
-
     current_block: int
+
 
     def __init__(self, character_id: int, name: str, max_health: int) -> None:
         """Initialize the `PlayerCharacter`."""
@@ -51,6 +59,7 @@ class PlayerCharacter(ABC):
         self.fidelity_per_turn = 0.1
 
         self.full_deck = self.get_starting_deck()
+        self.stats = PlayerStatistics()
 
     @abstractmethod
     def render(self, x: int, y: int, renderer: Renderer) -> None:
@@ -90,14 +99,21 @@ class PlayerCharacter(ABC):
 
     def take_damage(self, damage: int) -> None:
         """Take damage from an attack."""
+        actual_damage = max(0, damage - self.current_block)
+        self.stats.damage_taken += actual_damage
+
         if self.current_block >= damage:
             self.current_block -= damage
         else:
             self.current_health -= damage - self.current_block
             self.current_block = 0
 
+
     def heal(self, amount: int) -> None:
         """Heal the player character."""
+        actual_heal = min(self.max_health, self.current_health + amount) - self.current_health
+        self.stats += actual_heal
+
         self.current_health = min(self.max_health, self.current_health + amount)
 
     def gate_fails(self) -> bool:

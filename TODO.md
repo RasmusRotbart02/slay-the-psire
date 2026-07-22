@@ -55,7 +55,7 @@ difficulty is adequate.
 - [X] Even more cards |||||| Maybe add different base measurements??
 - [X] Even more enemies
 - [ ] Even more bosses
-- [ ] Better graphics (currently, the battle-log looks a bit squished and more colors wouldn't hurt)
+- [X] Better graphics (currently, the battle-log looks a bit squished and more colors wouldn't hurt)
 - [ ] Money: Defeating enemies or winning events will earn you money, which can be used in shop Event Rooms to buy cards.
 - [ ] Card Upgrades: Implement upgraded versions of each card with stronger effects and Event Rooms where cards can be upgraded.
 - [ ] Relics: Implement special items that can be obtained that grant passive, permanent effects throughout the run (e.g. gain 1 more maximum energy)
@@ -75,4 +75,4 @@ difficulty is adequate.
 - [X]   Erasmus: Finish Battle Log upgrades
 
 Optional: 
-- [ ]   Add stats to death / victory screen 
+- [X]   Add stats to death / victory screen 
