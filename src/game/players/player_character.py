@@ -112,7 +112,7 @@ class PlayerCharacter(ABC):
     def heal(self, amount: int) -> None:
         """Heal the player character."""
         actual_heal = min(self.max_health, self.current_health + amount) - self.current_health
-        self.stats += actual_heal
+        self.stats.damage_healed += actual_heal
 
         self.current_health = min(self.max_health, self.current_health + amount)
 
