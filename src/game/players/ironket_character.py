@@ -9,6 +9,7 @@ from src.game.cards.specific_cards.bloch import BlochCard
 from src.game.cards.specific_cards.cx_gate import CXGateCard
 from src.game.cards.specific_cards.measure import MeasureCard
 from src.game.cards.specific_cards.sx_gate import SXGateCard
+from src.game.cards.specific_cards import h_gate, z_gate, x_gate
 from src.game.players.player_character import PlayerCharacter
 
 if TYPE_CHECKING:
@@ -40,9 +41,22 @@ class IronketCharacter(PlayerCharacter):
 
     @override
     def get_starting_deck(self) -> Deck:
-        return Deck(
+        deck1 = Deck(
             [BlochCard() for _ in range(3)]
             + [MeasureCard() for _ in range(10)]
             + [SXGateCard() for _ in range(10)]
             + [CXGateCard() for _ in range(1)]
         )
+
+        deck2 = Deck(
+            [BlochCard()   for _ in range(2)]  
+            + [MeasureCard() for _ in range(3)]  
+            + [SXGateCard()  for _ in range(3)]  
+            + [h_gate.HGateCard()   for _ in range(2)]  
+            + [z_gate.ZGateCard()   for _ in range(1)]  
+            + [x_gate.XGateCard()   for _ in range(1)]  
+
+        )
+        
+        return deck2
+        
