@@ -148,8 +148,8 @@ BATTLE_ROOMS: list[tuple[BattleRoom, int]] = [
     (BattleRoom("Noisy Chamber",      [GreenQublingEnemy(), GreenQublingEnemy()]),1),
 
     (BattleRoom("Mystic Cave",        [PauliParasiteEnemy()]),                    3),
-    (BattleRoom("Dormant Nest",       [OminousEggEnemy()]),                       3),
     (BattleRoom("Pitch Black Tunnel", [RedQublingEnemy(), RedQublingEnemy()]),    3),
+    (BattleRoom("Dormant Nest",       [OminousEggEnemy()]),                       4),
 
     (BattleRoom("Overgrown Gardens",  [TwistedVinesEnemy(True), TwistedVinesEnemy(False)]), 5),
 ]

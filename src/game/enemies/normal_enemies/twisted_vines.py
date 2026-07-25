@@ -9,7 +9,7 @@ from src.game.enemies.attacks.normal_attack import NormalAttack
 from src.game.enemies.attacks.superposition_attack import SuperpositionAttack
 from src.game.enemies.attacks.entangle_attack import EntangleAttack
 from src.game.enemies.enemy import Enemy
-#from src.game.game_data import GameData
+from src.rendering import Color
 
 if TYPE_CHECKING:
     from src.rendering import Renderer
@@ -68,11 +68,11 @@ class TwistedVinesEnemy(Enemy):
         if self.is_entangled and not self.is_primary:
             return
         elif self.is_entangled and self.is_primary:
-            renderer.draw_figure(x + 5, y, VINES_ENTANGLED)
+            renderer.draw_figure(x + 5, y, VINES_ENTANGLED, color=Color.green)
         elif not self.is_entangled and self.is_primary:
-            renderer.draw_figure(x, y, VINES_SINGLE1)
+            renderer.draw_figure(x, y, VINES_SINGLE1, color=Color.green)
         else:
-            renderer.draw_figure(x, y, VINES_SINGLE2)
+            renderer.draw_figure(x, y, VINES_SINGLE2, color=Color.green)
 
     @override
     def get_rendered_size(self) -> tuple[int, int]:

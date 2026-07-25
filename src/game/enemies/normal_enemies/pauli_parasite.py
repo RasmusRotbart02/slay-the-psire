@@ -8,6 +8,7 @@ from src.game.enemies.attacks.normal_attack import NormalAttack
 from src.game.enemies.attacks.x_flip_attack import XFlipAttack
 from src.game.enemies.attacks.z_flip_attack import ZFlipAttack
 from src.game.enemies.enemy import Enemy
+from src.rendering import Color
 
 if TYPE_CHECKING:
     from src.rendering import Renderer
@@ -36,7 +37,7 @@ class PauliParasiteEnemy(Enemy):
 
     @override
     def render(self, x: int, y: int, renderer: Renderer) -> None:
-        renderer.draw_figure(x, y, PAULI_PARASITE_TEXT)
+        renderer.draw_figure(x, y, PAULI_PARASITE_TEXT, color=Color.light_gray)
 
     @override
     def get_rendered_size(self) -> tuple[int, int]:

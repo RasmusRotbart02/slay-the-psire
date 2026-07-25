@@ -8,8 +8,10 @@ import random
 from src.game.enemies.attacks.normal_attack import NormalAttack
 from src.game.enemies.attacks.superposition_attack import SuperpositionAttack
 from src.game.enemies.attacks.fidelity_attack import FidelityAttack
+from src.game.enemies.attacks.noise_attack import NoiseAttack
 from src.game.enemies.enemy import Enemy
 from src.quantum.gates import InitialState
+from src.rendering import Color
 
 if TYPE_CHECKING:
     from src.rendering import Renderer
@@ -55,16 +57,17 @@ class OminousEggEnemy(Enemy):
 
     def __init__(self) -> None:
         """Initialize the 'Ominous Egg' enemy."""
-        self.initial_state = random.choice([
-            InitialState.ZERO,
-            InitialState.PLUS,
-        ])
+        # self.initial_state = random.choice([
+        #     InitialState.ZERO,
+        #     InitialState.PLUS,
+        # ])
 
         self.turn_count = 0
+        self.noise_attack = NoiseAttack()
         super().__init__(
             "Ominous Egg",
             [
-                SuperpositionAttack([0, 1], [0.707, 0.707]),
+                FidelityAttack(0.2),
                 NormalAttack(15),
             ],
         )
@@ -72,11 +75,11 @@ class OminousEggEnemy(Enemy):
     @override
     def render(self, x: int, y: int, renderer: Renderer) -> None:
         if self.turn_count == 1:
-            renderer.draw_figure(x, y, EGG_STAGE0_TEXT)
+            renderer.draw_figure(x, y, EGG_STAGE0_TEXT, color=Color.white)
         elif self.turn_count == 2:
-            renderer.draw_figure(x, y, EGG_STAGE1_TEXT)
+            renderer.draw_figure(x, y, EGG_STAGE1_TEXT, color=Color.white)
         else:
-            renderer.draw_figure(x, y, EGG_HATCHED_TEXT)
+            renderer.draw_figure(x, y, EGG_HATCHED_TEXT, color= Color.yellow)
 
     @override
     def get_rendered_size(self) -> tuple[int, int]:
@@ -108,3 +111,5 @@ class OminousEggEnemy(Enemy):
         if self.turn_count == 3:
             game_data.battle_manager.log_action("The Ominous Egg hatches... Schroedino appears!")
         super().use_attack(game_data)
+        if self.turn_count < 3:
+            self.noise_attack.use(self, game_data)
