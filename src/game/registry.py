@@ -78,43 +78,80 @@ ALL_CARDS = [
 CARDS_BY_NAME = {card.name: card for card in ALL_CARDS}
 
 
-POSSIBLE_CARD_REWARDS = [
-    # Special Cards
-    BlochCard(),
-    BlurCard(),
-    EnergizeCard(),
-    RebootCard(),
-    ResetCard(),
-    MeasureCard(),
+# POSSIBLE_CARD_REWARDS = [
+#     # Special Cards
+#     BlochCard(),
+#     BlurCard(),
+#     EnergizeCard(),
+#     RebootCard(),
+#     ResetCard(),
+#     MeasureCard(),
 
-    # Gate Cards
-    CXGateCard(),
-    SXGateCard(),
-    HGateCard(),
-    ZGateCard(),
-    SGateCard(),
-    SdgGateCard(),
-    SXdgGateCard(),
-    SYGateCard(),
-    SYdgGateCard(),
-    TGateCard(),
-    TdgGateCard(),
-    XGateCard(),
-    YGateCard(),
-    # Student-TODO add further card rewards here.
+#     # Gate Cards
+#     CXGateCard(),
+#     SXGateCard(),
+#     HGateCard(),
+#     ZGateCard(),
+#     # SGateCard(),
+#     # SdgGateCard(),
+#     # SXdgGateCard(),
+#     # SYGateCard(),
+#     # SYdgGateCard(),
+#     TGateCard(),
+#     # TdgGateCard(),
+#     XGateCard(),
+#     YGateCard(),
+#     # Student-TODO add further card rewards here.
+# ]
+
+POSSIBLE_CARD_REWARDS: list[tuple[Card, int]] = [
+    (BlochCard(),    1),
+    (ResetCard(),    1),
+    (ZGateCard(),    1),
+    (HGateCard(),    1),
+    (SXGateCard(),   1),
+    (EnergizeCard(), 1),
+
+    (RebootCard(),   3),
+    (TGateCard(),    3),
+    (MeasureCard(),  3),
+    (YGateCard(),    3),
+    (CXGateCard(),   4),
+    (XGateCard(),    4),
+
+    # Late-game Cards
+    (SGateCard(),    5),
+    (BlurCard(),     6),
+
+    # (SdgGateCard(),  5),
+    # (SYGateCard(),   6),
+    # (TdgGateCard(),  6),
 ]
 
-BATTLE_ROOMS = [
-    BattleRoom("ZX Lair", [XSpiderEnemy(), ZSpiderEnemy()]),
-    BattleRoom("Snake Pit", [HadamardSnakeEnemy()]),
-    BattleRoom("Mystic Cave", [PauliParasiteEnemy()]),
-    BattleRoom("Overgrown Gardens", [TwistedVinesEnemy(True), TwistedVinesEnemy(False)]),
-    BattleRoom("Dormant Nest", [OminousEggEnemy()]),
+# BATTLE_ROOMS = [
+#     BattleRoom("ZX Lair", [XSpiderEnemy(), ZSpiderEnemy()]),
+#     BattleRoom("Snake Pit", [HadamardSnakeEnemy()]),
+#     BattleRoom("Mystic Cave", [PauliParasiteEnemy()]),
+#     BattleRoom("Overgrown Gardens", [TwistedVinesEnemy(True), TwistedVinesEnemy(False)]),
+#     BattleRoom("Dormant Nest", [OminousEggEnemy()]),
     
-    BattleRoom("Corrupted Cavern", [RedQublingEnemy(), GreenQublingEnemy()]),
-    BattleRoom("", [RedQublingEnemy(), RedQublingEnemy()]),
-    BattleRoom("Noisy Chamber", [GreenQublingEnemy(), GreenQublingEnemy()])
-    # Student-TODO add further battle rooms here.
+#     BattleRoom("Corrupted Cavern", [RedQublingEnemy(), GreenQublingEnemy()]),
+#     BattleRoom("Pitch Black Tunnel", [RedQublingEnemy(), RedQublingEnemy()]),
+#     BattleRoom("Noisy Chamber", [GreenQublingEnemy(), GreenQublingEnemy()])
+#     # Student-TODO add further battle rooms here.
+# ]
+
+BATTLE_ROOMS: list[tuple[BattleRoom, int]] = [
+    (BattleRoom("ZX Lair",           [XSpiderEnemy(), ZSpiderEnemy()]),           1),
+    (BattleRoom("Snake Pit",          [HadamardSnakeEnemy()]),                    1),
+    (BattleRoom("Corrupted Cavern",   [RedQublingEnemy(), GreenQublingEnemy()]),  1),
+    (BattleRoom("Noisy Chamber",      [GreenQublingEnemy(), GreenQublingEnemy()]),1),
+
+    (BattleRoom("Mystic Cave",        [PauliParasiteEnemy()]),                    3),
+    (BattleRoom("Dormant Nest",       [OminousEggEnemy()]),                       3),
+    (BattleRoom("Pitch Black Tunnel", [RedQublingEnemy(), RedQublingEnemy()]),    3),
+
+    (BattleRoom("Overgrown Gardens",  [TwistedVinesEnemy(True), TwistedVinesEnemy(False)]), 5),
 ]
 
 EVENT_ROOMS = [
@@ -132,13 +169,28 @@ BOSSES = [
 ]
 
 
-def get_random_battle_room() -> BattleRoom:
-    """Return a random registered battle room.
+# def get_random_battle_room() -> BattleRoom:
+#     """Return a random registered battle room.
 
+#     Returns:
+#         BattleRoom: A random battle room.
+#     """
+#     return random.choice(BATTLE_ROOMS).copy()
+
+def get_random_battle_room(room_index: int) -> BattleRoom:
+    """Return a random registered battle room bases on the current room.
+    
+    Params:
+        int: Current room index.
+    
     Returns:
         BattleRoom: A random battle room.
     """
-    return random.choice(BATTLE_ROOMS).copy()
+    available = [
+        room for room, min_room in BATTLE_ROOMS
+        if room_index >= min_room
+    ]
+    return random.choice(available).copy()
 
 
 def get_random_event_room() -> EventRoom:
@@ -161,21 +213,29 @@ def get_random_boss() -> Boss:
     return copied_boss
 
 
-def get_random_room() -> Room:
+def get_random_room(room_index: int) -> Room:
     """Return a random registered room.
 
     Returns:
         Room: A random room.
     """
     if random.random() < 0.7:
-        return get_random_battle_room()
+        return get_random_battle_room(room_index)
     return get_random_event_room()
 
 
-def get_random_card_rewards() -> list[Card]:
-    """Return a random list of 3 card rewards.
+# def get_random_card_rewards() -> list[Card]:
+#     """Return a random list of 3 card rewards.
 
-    Returns:
-        List[Card]: A random list of 3 card rewards.
-    """
-    return [card.copy() for card in random.sample(POSSIBLE_CARD_REWARDS, k=3)]
+#     Returns:
+#         List[Card]: A random list of 3 card rewards.
+#     """
+#     return [card.copy() for card in random.sample(POSSIBLE_CARD_REWARDS, k=3)]
+
+
+def get_random_card_rewards(room_index: int) -> list[Card]:
+    available = [
+        card for card, min_room in POSSIBLE_CARD_REWARDS
+        if room_index >= min_room
+    ]
+    return [card.copy() for card in random.sample(available, k=3)]
