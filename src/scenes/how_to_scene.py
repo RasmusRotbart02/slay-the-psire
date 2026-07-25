@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, override
 
 import src.scenes.scene as scenes
 from src.game import registry
-from src.game.enemies.normal_enemies import x_spider, z_spider
+from src.game.enemies.normal_enemies import x_spider, z_spider, qubling
 from src.rendering import BoxStyle, Color, TextAlign
 
 if TYPE_CHECKING:
@@ -33,6 +33,7 @@ class HowToScene(scenes.Scene):
             "Battles - Enemies (1)",
             "Battles - Enemies (2)",
             "Battles - Enemies (3)",
+            "Battles - Enemies (4)",
             "Rewards",
             "Rooms",
             "Bosses",
@@ -44,6 +45,7 @@ class HowToScene(scenes.Scene):
             draw_page_3,
             draw_page_4,
             draw_page_5,
+            draw_page_5_2,
             draw_page_6,
             draw_page_7,
             draw_page_8,
@@ -257,6 +259,37 @@ However, block is reset at the end of the turn, so you cannot stock up on it acr
     assert enemy_2.intended_attack is not None
     enemy_2.intended_attack.render(x + enemy_2_width + 15, 23, renderer)
 
+
+def draw_page_5_2(renderer: Renderer) -> None:
+    """Draws the seventh page of the how-to scene.
+
+    Args:
+        renderer (Renderer): The renderer to draw to.
+    """
+    text = """
+    Some enemies can reduce your gate fidelity, which represents how reliably your quantum gates
+    are executed. A high fidelity (100%) means your gates always work as intended. A low fidelity
+    increases the chance that a gate is corrupted - applying a random Pauli gate (X, Y, or Z)
+    instead of the intended one, or fizzling out completely below 30% fidelity.
+    Fidelity recovers slightly at the start of each turn, so corrupted gates are not permanent.
+    """
+    renderer.draw_text_multiline(4, 7, renderer.width - 8, text)
+
+    text2 = """
+    Fidelity: 100%      → Gates work perfectly.
+    Fidelity: 30-99%    → Gates may be corrupted (random X, Y or Z applied instead).
+    Fidelity: < 30%     → Gates may fizzle completely.
+    """
+    renderer.draw_text_multiline(4, 15, renderer.width - 8, text2)
+    enemy_1 = qubling.GreenQublingEnemy()
+    enemy_1.choose_next_attack(attack_index=1)
+    enemy_1.render(26, 25, renderer)
+    enemy_1_width, _ = enemy_1.get_rendered_size()
+    renderer.draw_text(26 + enemy_1_width // 2, 22, enemy_1.name, text_align=TextAlign.center)
+    assert enemy_1.intended_attack is not None
+    enemy_1.intended_attack.render(26 + enemy_1_width - 1, 23, renderer)
+
+    
 
 def draw_page_6(renderer: Renderer) -> None:
     """Draws the sixth page of the how-to scene.

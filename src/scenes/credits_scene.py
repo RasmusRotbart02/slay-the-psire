@@ -50,6 +50,10 @@ class CreditsScene(scenes.Scene):
             "Joan G. Stark",
             "https://ascii.co.uk/art/whale",
             "https://ascii.co.uk/art/pisa",
+            "https://www.asciiart.eu/animals/insects/other",
+            "https://asciiart.website/art/4712",
+            "https://asciiart.website/art/642",
+            "Erasmus Peltri",
         ]
         for i, artist in enumerate(artists):
             renderer.draw_text(2, y_next + i + 2, f"    {artist}")

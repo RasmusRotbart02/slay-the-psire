@@ -38,7 +38,7 @@ VINES_ENTANGLED = r"""
        <╲╲___╱╱          
          \––@╲╲ 
            ╱╱ ╲╲>
-""".strip("\n")
+""".strip("\n") # Credit: Me
 
 class TwistedVinesEnemy(Enemy):
     """'Twisted-Vines' that has a chance to entangle its state and become more powerful."""

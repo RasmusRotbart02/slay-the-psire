@@ -111,9 +111,9 @@ BATTLE_ROOMS = [
     BattleRoom("Overgrown Gardens", [TwistedVinesEnemy(True), TwistedVinesEnemy(False)]),
     BattleRoom("Dormant Nest", [OminousEggEnemy()]),
     
-    BattleRoom("Noisy Chamber 1", [RedQublingEnemy(), GreenQublingEnemy()]),
-    BattleRoom("Noisy Chamber 2", [RedQublingEnemy(), RedQublingEnemy()]),
-    BattleRoom("Noisy Chamber 3", [GreenQublingEnemy(), GreenQublingEnemy()])
+    BattleRoom("Corrupted Cavern", [RedQublingEnemy(), GreenQublingEnemy()]),
+    BattleRoom("", [RedQublingEnemy(), RedQublingEnemy()]),
+    BattleRoom("Noisy Chamber", [GreenQublingEnemy(), GreenQublingEnemy()])
     # Student-TODO add further battle rooms here.
 ]
 
