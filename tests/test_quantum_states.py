@@ -125,15 +125,15 @@ def test_bell_state_collapses_correctly():
     for _ in range(TRIALS):
         qs = QuantumState(2)
         qs.apply_single_qubit_gate(SingleQubitGate.H, 0)
-        qs.apply_controlled_gate(SingleQubitGate.X, control=0, target=1)  # 1/√2(|00> + |11>)
+        qs.apply_controlled_gate(SingleQubitGate.X, control=0, target=1)  
         
         result = qs.measure(0)
         assert qs._is_normalized()
         
-        if result:  # measured |1> → qubit is removed and remaining qubit is in |1> state
+        if result:  # measured |1>: qubit is removed and remaining qubit is in |1> state
             assert qs.size == 1
             assert np.allclose(qs.state, [0 + 0j, 1 + 0j])  # remaining qubit is |1>
-        else:       # measured |0> → qubit stays and new state is |00>
+        else:       # measured |0>: qubit stays and new state is |00>
             assert qs.size == 2
             assert np.allclose(qs.state, [1 + 0j, 0 + 0j, 0 + 0j, 0 + 0j])  # collapsed to |00>
 
