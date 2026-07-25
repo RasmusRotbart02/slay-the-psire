@@ -90,7 +90,7 @@ class PlayerCharacter(ABC):
 
         self.current_energy = self.max_energy
         self.current_block = 0
-        self.fidelity = min(self.fidelity + self.fidelity_per_turn, 1.0)
+        self.fidelity = round(min(self.fidelity + self.fidelity_per_turn, 1.0), 2)
 
     def end_turn(self) -> None:
         """End the current turn for the player character."""
