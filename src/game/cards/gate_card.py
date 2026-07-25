@@ -42,10 +42,16 @@ class GateCard(Card, ABC):
                 SingleQubitGate.Y,
                 SingleQubitGate.Z,
             ])
-            game_data.battle_manager.log_action(
-                f"Low Fidelity! {gate.name} became {wrong_gate.name}!",
-                color=Color.light_yellow
-            )
+            if wrong_gate == gate:
+                game_data.battle_manager.log_action(
+                    f"Low Fidelity! {gate.name} flickered but stabilized.",
+                    color=Color.light_yellow
+                )
+            else:
+                game_data.battle_manager.log_action(
+                    f"Low Fidelity! {gate.name} became {wrong_gate.name}!",
+                    color=Color.light_yellow
+                )
             gate = wrong_gate  
 
         # Apply gate normally
