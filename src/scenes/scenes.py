@@ -15,6 +15,7 @@ from src.scenes import (
     victory_scene,
     observer_scene,
     phase_scene,
+    difficulty_scene
 )
 
 SCENES = {
@@ -28,5 +29,6 @@ SCENES = {
     "victory": victory_scene.VictoryScene(),
     "observer": observer_scene.ObserverGreetingsScene(),
     "phase": phase_scene.PhaseWalkerGreetingsScene(),
+    "difficulty": difficulty_scene.DifficultyScene()
 }
 """A dictionary of scenes, mapping their names to their singleton-style objects."""

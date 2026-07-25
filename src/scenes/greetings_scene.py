@@ -86,7 +86,7 @@ def _draw_boss_info(boss: Boss, renderer: Renderer) -> None:
         boss: The boss to render.
         renderer: The renderer to use.
     """
-    width = 50
+    width = 53
     height = 10
     x = renderer.width - 4 - width
     y = renderer.height - height - 2

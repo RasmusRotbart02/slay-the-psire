@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from src.game.game_data import GameData
+from src.game.game_data import GameData, Difficulty
 from src.game.players.ironket_character import IronketCharacter
 from src.game.players.player_character import PlayerCharacter
 from src.game.rooms.battle_room import BattleRoom
@@ -39,7 +39,8 @@ class GameManager:
         self.renderer = Renderer(width, height, debug)
         self.current_scene = scenes.SCENES["start"]
         self.running = True
-        self.game_data = GameData(IronketCharacter())
+        self.difficulty = Difficulty.NORMAL
+        self.game_data = GameData(IronketCharacter(), self.difficulty)
 
     def draw(self) -> None:
         """Called whenever a new frame is to be drawn."""
@@ -82,4 +83,4 @@ class GameManager:
 
 
     def reset_game(self, player_character: PlayerCharacter) -> None:
-        self.game_data = GameData(player_character)
+        self.game_data = GameData(player_character, self.difficulty)

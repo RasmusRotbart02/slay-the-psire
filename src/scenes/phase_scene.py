@@ -58,7 +58,7 @@ class PhaseWalkerGreetingsScene(scenes.Scene):
 
     @override
     def activate(self, game_manager: manager.GameManager) -> None:
-        game_manager.game_data = GameData(PhaseWalkerCharacter())
+        game_manager.game_data = GameData(PhaseWalkerCharacter(), game_manager.difficulty)
         self.boss = game_manager.game_data.boss
 
     @override

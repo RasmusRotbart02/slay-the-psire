@@ -322,7 +322,7 @@ def draw_page_7(renderer: Renderer) -> None:
         renderer (Renderer): The renderer to draw to.
     """
     text = """
-A run consists of a total of 7 rooms, followed by one boss battle room.
+Depending on the chosen difficulty, a run consists of a total of 5, 7, 9, or 11 rooms, followed by one boss battle room.
 
 Each individual room is either a normal battle room where you fight a set of enemies, or an event room that triggers a special effect.
 

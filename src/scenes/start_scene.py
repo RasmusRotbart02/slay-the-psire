@@ -9,6 +9,7 @@ from src.rendering import BoxStyle, Color, TextAlign
 from src.game.players.ironket_character import IronketCharacter
 from src.game.players.observer_character import ObserverCharacter  
 from src.game.players.phasewalker_character import PhaseWalkerCharacter  
+from src.game_manager import Difficulty
 
 if TYPE_CHECKING:
     import src.game_manager as manager
@@ -50,10 +51,11 @@ class StartScene(scenes.Scene):
     def __init__(self) -> None:
         """Initialize the "start" scene."""
         self.invalid_selection = None
+        self.current_difficulty = "NORMAL"
 
     @override
     def activate(self, game_manager: manager.GameManager) -> None:
-        pass
+        self.current_difficulty = game_manager.difficulty.name
 
     @override
     def reset(self) -> None:
@@ -86,16 +88,21 @@ class StartScene(scenes.Scene):
         renderer.draw_text(
             5,
             11,
-            "[4] How to Play",
+            "[4] Difficulty",
         )
         renderer.draw_text(
             5,
             12,
-            "[5] Credits",
+            "[5] How to Play",
         )
         renderer.draw_text(
             5,
-            14,
+            13,
+            "[6] Credits",
+        )
+        renderer.draw_text(
+            5,
+            15,
             "[X] Exit",
         )
         renderer.set_prompt(
@@ -124,11 +131,11 @@ class StartScene(scenes.Scene):
             game_manager.reset_game(PhaseWalkerCharacter())
             game_manager.change_scene("phase")
         elif selection == "4":
-            game_manager.change_scene("how_to")
+            game_manager.change_scene("difficulty")
         elif selection == "5":
-            game_manager.change_scene("credits")
+            game_manager.change_scene("how_to")
         elif selection == "6":
-            game_manager.change_scene("observer")
+            game_manager.change_scene("credits")
         elif selection == "x":
             game_manager.exit()
         else:
