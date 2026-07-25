@@ -15,7 +15,7 @@ class BlurCard(Card):
     """Represents the 'Blur' card, which grants the player 3 block and draws one card from the deck."""
 
     def __init__(self) -> None:
-        """Initializes the 'Bloch' card."""
+        """Initializes the 'Blur' card."""
         super().__init__("Blur", "3 block, draw 1", 1)
 
     @override
