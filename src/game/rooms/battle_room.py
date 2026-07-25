@@ -164,7 +164,7 @@ def _render_battle_log(game_data: GameData, renderer: Renderer) -> None:
         )
         
         for line in wrapped_lines:
-            if current_y > renderer.height - 1:
+            if current_y > renderer.height - 3:
                 break
             renderer.draw_text(x_start + 1, current_y, line, color=color)
             current_y += 1
