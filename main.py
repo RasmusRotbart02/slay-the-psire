@@ -6,7 +6,7 @@ from src.game_manager import GameManager
 
 def main() -> None:
     """The main entry point for the game."""
-    width = 150# original 105
+    width = 120# original 105
     height = 31
     game_manager = GameManager(width, height)
     game_manager.start()
